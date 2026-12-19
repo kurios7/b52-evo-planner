@@ -1,0 +1,22 @@
+# Python envs and caches
+.venv-img/
+.venv-torch/
+__pycache__/
+*.pyc
+
+# Local working media / prototypes / test artifacts
+rig-proto/
+figure-art/
+figs-staging/
+figure-concepts/
+figure-samples/
+screenshots/
+testy/
+vendor/
+
+# Built deploy site lives on the gh-pages branch
+deploy/
+
+# Packaged builds
+B52-Planner-deploy.zip
+B52-EVO-Workout-Planner.html

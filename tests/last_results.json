@@ -1,0 +1,1754 @@
+[
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: wizard visible, tapping works, nothing blocks",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: wizard (taps) builds plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "core finisher on by default: every day ends with 2-3 core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "core finisher heading shows on Plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "Profile has \"Add a core finisher to every workout\" toggle (on)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "core finisher off + rebuild: no core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "existing plan without core: Plan offers \"Add core finisher\"",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "Add core finisher updates the existing plan in place",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "Today lists the core finisher with log rows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: no horizontal overflow on Plan",
+  "passed": true,
+  "info": "390"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab today",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab history",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab progress",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab library",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab machine",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab settings",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab profile",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tab plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: style switch confirm shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: style switched by tap",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tap logs a set and starts the timer",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: \u2713 on an empty set logs the target reps (never 0)",
+  "passed": true,
+  "info": "30"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: negative weight rejected with inline message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: 99999 reps rejected, not stored",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: a normal value clears the message and saves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "old bad logs are repaired (no negative volume)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "import rejects {\"t\":\"b52plan\",\"v\" with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "This plan has no workouts in it, so there's nothing to import. Ask the sender to share it again."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "import rejects {\"hello\":1} with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "import rejects zzzz!! with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: 0 reps rejected with a message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: core off + Save only removes the finisher from the plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: core on + Save only adds the finisher back",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: anchored heading clears the sticky header",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: My plans dialog ends above the badge zone",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: exercise how-to + graphic opens",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: open how-to graphic does not widen the page",
+  "passed": true,
+  "info": "[390, 390]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: bottom nav has 5 big tabs",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tap \"effort\" explains RPE in plain words",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: More lists profile, library, machine, settings, glossary",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: Netlify badge never covers the tab bar",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: rest timer Stop/+15s not under the badge",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: tap a tempo value explains lower-pause-lift",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: Delete plan shows in-app confirm sheet",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: active plan deleted, saved plan takes over",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: last plan deleted, Build-a-plan screen shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: Today copes with no plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "landscape: header scrolls away, tabs are a slim side rail, content gets the full height",
+  "passed": true,
+  "info": "{'sticky': 'static', 'navW': 72, 'navH': 342, 'bottomFree': 342}"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "phone: no console/page errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage missing] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage missing] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage missing] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage missing] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage missing] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "[localStorage missing] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "JS disabled: static \"app didn't start\" box visible with iPhone/Mac steps",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "JS disabled: <noscript> notice shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "JS disabled: inert tab bar hidden",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "script error: boot box stays with readable reason",
+  "passed": true,
+  "info": "Error: Script error."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "corrupt saved data: app still starts (fresh wizard)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "bad saved data shape: error + \"Reset saved data\" button shown",
+  "passed": true,
+  "info": "The app hit an error while starting: state.profiles.find is not a function. (In 'state.profiles.find(p=>p.id===state.activeId)', 'state.profiles.find' is undefi"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 file://",
+  "name": "reset button recovers the app",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: wizard visible, tapping works, nothing blocks",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: wizard (taps) builds plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "core finisher on by default: every day ends with 2-3 core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "core finisher heading shows on Plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "Profile has \"Add a core finisher to every workout\" toggle (on)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "core finisher off + rebuild: no core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "existing plan without core: Plan offers \"Add core finisher\"",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "Add core finisher updates the existing plan in place",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "Today lists the core finisher with log rows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: no horizontal overflow on Plan",
+  "passed": true,
+  "info": "390"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab today",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab history",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab progress",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab library",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab machine",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab settings",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab profile",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tab plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: style switch confirm shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: style switched by tap",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tap logs a set and starts the timer",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: \u2713 on an empty set logs the target reps (never 0)",
+  "passed": true,
+  "info": "30"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: negative weight rejected with inline message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: 99999 reps rejected, not stored",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: a normal value clears the message and saves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "old bad logs are repaired (no negative volume)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "import rejects {\"t\":\"b52plan\",\"v\" with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "This plan has no workouts in it, so there's nothing to import. Ask the sender to share it again."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "import rejects {\"hello\":1} with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "import rejects zzzz!! with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: 0 reps rejected with a message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: core off + Save only removes the finisher from the plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: core on + Save only adds the finisher back",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: anchored heading clears the sticky header",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: My plans dialog ends above the badge zone",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: exercise how-to + graphic opens",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: open how-to graphic does not widen the page",
+  "passed": true,
+  "info": "[390, 390]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: bottom nav has 5 big tabs",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tap \"effort\" explains RPE in plain words",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: More lists profile, library, machine, settings, glossary",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: Netlify badge never covers the tab bar",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: rest timer Stop/+15s not under the badge",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: tap a tempo value explains lower-pause-lift",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: Delete plan shows in-app confirm sheet",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: active plan deleted, saved plan takes over",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: last plan deleted, Build-a-plan screen shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: Today copes with no plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "landscape: header scrolls away, tabs are a slim side rail, content gets the full height",
+  "passed": true,
+  "info": "{'sticky': 'static', 'navW': 72, 'navH': 342, 'bottomFree': 342}"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "phone: no console/page errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage missing] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage missing] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage missing] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage missing] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage missing] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "[localStorage missing] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "JS disabled: static \"app didn't start\" box visible with iPhone/Mac steps",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "JS disabled: <noscript> notice shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "JS disabled: inert tab bar hidden",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "script error: boot box stays with readable reason",
+  "passed": true,
+  "info": "Error: Script error."
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "corrupt saved data: app still starts (fresh wizard)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "bad saved data shape: error + \"Reset saved data\" button shown",
+  "passed": true,
+  "info": "The app hit an error while starting: state.profiles.find is not a function. (In 'state.profiles.find(p=>p.id===state.activeId)', 'state.profiles.find' is undefi"
+ },
+ {
+  "suite": "webkit-iphone \u00b7 http://",
+  "name": "reset button recovers the app",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: wizard visible, tapping works, nothing blocks",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: wizard (taps) builds plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "core finisher on by default: every day ends with 2-3 core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "core finisher heading shows on Plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "Profile has \"Add a core finisher to every workout\" toggle (on)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "core finisher off + rebuild: no core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "existing plan without core: Plan offers \"Add core finisher\"",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "Add core finisher updates the existing plan in place",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "Today lists the core finisher with log rows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: no horizontal overflow on Plan",
+  "passed": true,
+  "info": "412"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab today",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab history",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab progress",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab library",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab machine",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab settings",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab profile",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tab plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: style switch confirm shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: style switched by tap",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tap logs a set and starts the timer",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: \u2713 on an empty set logs the target reps (never 0)",
+  "passed": true,
+  "info": "30"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: negative weight rejected with inline message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: 99999 reps rejected, not stored",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: a normal value clears the message and saves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "old bad logs are repaired (no negative volume)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "import rejects {\"t\":\"b52plan\",\"v\" with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "This plan has no workouts in it, so there's nothing to import. Ask the sender to share it again."
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "import rejects {\"hello\":1} with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "import rejects zzzz!! with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: 0 reps rejected with a message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: core off + Save only removes the finisher from the plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: core on + Save only adds the finisher back",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: anchored heading clears the sticky header",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: My plans dialog ends above the badge zone",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: exercise how-to + graphic opens",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: open how-to graphic does not widen the page",
+  "passed": true,
+  "info": "[412, 412]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: bottom nav has 5 big tabs",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tap \"effort\" explains RPE in plain words",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: More lists profile, library, machine, settings, glossary",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: Netlify badge never covers the tab bar",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: rest timer Stop/+15s not under the badge",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: tap a tempo value explains lower-pause-lift",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: Delete plan shows in-app confirm sheet",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: active plan deleted, saved plan takes over",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: last plan deleted, Build-a-plan screen shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: Today copes with no plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "landscape: header scrolls away, tabs are a slim side rail, content gets the full height",
+  "passed": true,
+  "info": "{'sticky': 'static', 'navW': 72, 'navH': 342, 'bottomFree': 342}"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "phone: no console/page errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage getter throws SecurityError] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage.setItem throws (private mode/quota)] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage missing] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage missing] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage missing] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage missing] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage missing] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "[localStorage missing] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "JS disabled: static \"app didn't start\" box visible with iPhone/Mac steps",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "JS disabled: <noscript> notice shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "JS disabled: inert tab bar hidden",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "script error: boot box stays with readable reason",
+  "passed": true,
+  "info": "Error: Uncaught Error: simulated old-browser failure (line 2)"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "corrupt saved data: app still starts (fresh wizard)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "bad saved data shape: error + \"Reset saved data\" button shown",
+  "passed": true,
+  "info": "The app hit an error while starting: state.profiles.find is not a function"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 file://",
+  "name": "reset button recovers the app",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: wizard visible, tapping works, nothing blocks",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: wizard (taps) builds plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "core finisher on by default: every day ends with 2-3 core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "core finisher heading shows on Plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "Profile has \"Add a core finisher to every workout\" toggle (on)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "core finisher off + rebuild: no core moves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "existing plan without core: Plan offers \"Add core finisher\"",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "Add core finisher updates the existing plan in place",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "Today lists the core finisher with log rows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: no horizontal overflow on Plan",
+  "passed": true,
+  "info": "412"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab today",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab history",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab progress",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab library",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab machine",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab settings",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab profile",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tab plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: style switch confirm shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: style switched by tap",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tap logs a set and starts the timer",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: \u2713 on an empty set logs the target reps (never 0)",
+  "passed": true,
+  "info": "30"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: negative weight rejected with inline message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: 99999 reps rejected, not stored",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: a normal value clears the message and saves",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "old bad logs are repaired (no negative volume)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "import rejects {\"t\":\"b52plan\",\"v\" with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "This plan has no workouts in it, so there's nothing to import. Ask the sender to share it again."
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "import rejects {\"hello\":1} with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "import rejects zzzz!! with a friendly message, no replace prompt",
+  "passed": true,
+  "info": "That doesn't look like a B52 plan. Paste the whole link or code you were sent (or the .json file), with nothing cut off."
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: 0 reps rejected with a message",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: core off + Save only removes the finisher from the plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: core on + Save only adds the finisher back",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: anchored heading clears the sticky header",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: My plans dialog ends above the badge zone",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: exercise how-to + graphic opens",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: open how-to graphic does not widen the page",
+  "passed": true,
+  "info": "[412, 412]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: bottom nav has 5 big tabs",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tap \"effort\" explains RPE in plain words",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: More lists profile, library, machine, settings, glossary",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: Netlify badge never covers the tab bar",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: rest timer Stop/+15s not under the badge",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: tap a tempo value explains lower-pause-lift",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: Delete plan shows in-app confirm sheet",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: active plan deleted, saved plan takes over",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: last plan deleted, Build-a-plan screen shows",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: Today copes with no plan",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "landscape: header scrolls away, tabs are a slim side rail, content gets the full height",
+  "passed": true,
+  "info": "{'sticky': 'static', 'navW': 72, 'navH': 342, 'bottomFree': 342}"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "phone: no console/page errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage getter throws SecurityError] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage.setItem throws (private mode/quota)] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage missing] app still starts + wizard shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage missing] wizard builds plan in memory",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage missing] banner explains saving is off",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage missing] still usable (Today, style switch)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage missing] style switch works",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "[localStorage missing] no uncaught errors",
+  "passed": true,
+  "info": "[]"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "JS disabled: static \"app didn't start\" box visible with iPhone/Mac steps",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "JS disabled: <noscript> notice shown",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "JS disabled: inert tab bar hidden",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "script error: boot box stays with readable reason",
+  "passed": true,
+  "info": "Error: Uncaught Error: simulated old-browser failure (line 2)"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "corrupt saved data: app still starts (fresh wizard)",
+  "passed": true,
+  "info": ""
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "bad saved data shape: error + \"Reset saved data\" button shown",
+  "passed": true,
+  "info": "The app hit an error while starting: state.profiles.find is not a function"
+ },
+ {
+  "suite": "chromium-pixel \u00b7 http://",
+  "name": "reset button recovers the app",
+  "passed": true,
+  "info": ""
+ }
+]

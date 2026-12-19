@@ -1,0 +1,64 @@
+<body>
+<!-- Early, old-browser-safe (ES5) error catcher: if the main script fails to parse/run, the "boot" box below stays on screen with the reason. -->
+<script>
+(function(){ window.__b52ready=false;
+  window.addEventListener("error",function(e){ if(window.__b52ready) return; var x=document.getElementById("boot-err"); if(x){ x.style.display="block"; x.textContent="Error: "+(e.message||"script failed")+(e.lineno?" (line "+e.lineno+")":""); var r=document.getElementById("boot-reset"); if(r) r.style.display="inline-block"; } });
+})();
+</script>
+<header class="app">
+  <div class="brand">
+    <span class="logo">B52</span>
+    <span class="title">EVO Workout Planner</span>
+    <span class="who" id="whoBox"></span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="today"><span class="ti" aria-hidden="true">▶</span><span class="tl">Today</span></button>
+    <button data-tab="plan"><span class="ti" aria-hidden="true">▦</span><span class="tl">Plan</span></button>
+    <button data-tab="history"><span class="ti" aria-hidden="true">✓</span><span class="tl">Log</span></button>
+    <button data-tab="progress"><span class="ti" aria-hidden="true">↗</span><span class="tl">Progress</span></button>
+    <button data-tab="more"><span class="ti" aria-hidden="true">≡</span><span class="tl">More</span></button>
+  </nav>
+  <div id="styleBar" class="stylebar hidden no-print"></div>
+</header>
+<main>
+  <!-- Static message. It is visible if JavaScript doesn't run (iOS Files / Quick Look / Mail preview, JS turned off, very old browser)
+       and is removed by the app as soon as it starts successfully. -->
+  <div id="boot" class="boot">
+    <div class="kicker">B52 EVO Workout Planner</div>
+    <h1 class="hero">If you can read this, the app didn't start.</h1>
+    <noscript><p class="boot-ns"><b>JavaScript is turned off</b> in this browser. Turn it on (Safari: Settings → Safari → Advanced → JavaScript), then reload.</p></noscript>
+    <p id="boot-err" class="boot-err" style="display:none"></p>
+    <p class="boot-big">On iPhone/iPad this preview can't run the app. Open the hosted link instead, or open this file on a computer in Chrome/Safari.</p>
+    <p>This page is an app, and it needs a real browser to run. A <b>preview</b> (iPhone Files, Quick Look, Mail, Messages, Slack…) shows the page but can't run it. A very old browser (before Safari 12 / iOS 12) can't either.</p>
+    <div class="grid g2">
+      <div><h3>iPhone / iPad</h3><ol class="steps">
+        <li>Open the <b>hosted link</b> in <b>Safari</b>. (Host the app free: see the README, "Put it on your phone": Netlify Drop at app.netlify.com/drop.)</li>
+        <li>In Safari tap Share → <b>Add to Home Screen</b>. It then opens full screen like an app and works offline.</li></ol></div>
+      <div><h3>Mac / PC</h3><ol class="steps">
+        <li><b>Double-click</b> the file. It opens in your default browser.</li>
+        <li>If you see a plain preview (spacebar / Quick Look), close it. Right-click the file → <b>Open With → Safari</b> or Chrome.</li></ol></div>
+    </div>
+    <button id="boot-reset" class="btn" style="display:none" onclick="try{localStorage.removeItem('b52planner.v1')}catch(e){}location.reload()">Reset saved data and reload</button>
+  </div>
+  <div id="storeBanner"></div>
+  <section class="tab" id="tab-profile"></section>
+  <section class="tab" id="tab-plan"></section>
+  <section class="tab" id="tab-today"></section>
+  <section class="tab" id="tab-history"></section>
+  <section class="tab" id="tab-progress"></section>
+  <section class="tab" id="tab-library"></section>
+  <section class="tab" id="tab-machine"></section>
+  <section class="tab" id="tab-settings"></section>
+  <section class="tab" id="tab-more"></section>
+</main>
+<!-- Floating rest timer (shown while counting down) -->
+<div class="timer hidden no-print" id="timer" role="timer" aria-live="polite">
+  <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"/></svg>
+  <div class="tcol"><span class="tlbl" id="timerLbl">REST</span><span class="t" id="timerT">0:00</span>
+  <div class="row nowrap"><button id="timerPlus" class="btn sm">+15s</button><button id="timerStop" class="btn sm">Stop</button></div></div>
+</div>
+<div id="wizHost"></div>
+<div id="errBar" class="errbar hidden no-print"></div>
+<!-- Modal host (disclaimer, exercise details, swaps) -->
+<div id="modalHost"></div>
+<div id="confirmHost"></div>
