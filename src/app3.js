@@ -183,7 +183,7 @@ document.addEventListener("change",e=>{
   if(el.id==="progEx"){ ui.progEx=el.value; renderProgress(); return; }
   if(el.id==="vol"){ state.beepVol=+el.value; save(); return; }
   if(el.id==="importAll"){ const f=el.files[0]; if(!f) return; readFileText(f).then(async txt=>{ try{ const d=JSON.parse(txt); if(!d||!Array.isArray(d.profiles)) throw new Error("Not a B52 planner backup");
-      if(!await ask("Replace ALL current data (every profile, plan and log) with this backup? Anything not in the backup will be lost.","Replace all data",true)) return; delete d.app; delete d.exported; state=Object.assign(blankState(),d); if(!state.saved) state.saved={}; state.accepted=true; draft=null; save(); applyTheme(); render(); toast("Backup imported"); }catch(err){ alert("Couldn't import: "+err.message); } }); return; }
+      if(!await ask("Replace ALL current data (every profile, plan and log) with this backup? Anything not in the backup will be lost.","Replace all data",true)) return; delete d.app; delete d.exported; state=Object.assign(blankState(),d); if(!state.saved) state.saved={}; try{ normSex(state); }catch(e){} state.accepted=true; draft=null; save(); applyTheme(); render(); toast("Backup imported"); }catch(err){ alert("Couldn't import: "+err.message); } }); return; }
 });
 document.addEventListener("input",e=>{
   if(e.target.id==="w-exq"&&W){ W.exQ=e.target.value; W.exOpen=true; $("#w-exlist").innerHTML=wizExList(); return; }

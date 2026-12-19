@@ -59,7 +59,7 @@ function wizStep(step){
     <p class="small muted">Everything stays on this device. Nothing is uploaded.</p>`;
   case "body": return `<div class="kicker">Starting weights</div><h1 class="wq">A little about you.</h1><p class="whint">We filled in typical numbers. <b>Change them to yours</b>, because they set your starting weights.</p>
     <div class="grid g2 tight"><div><label for="w-age">Age</label><input class="wbig" id="w-age" type="number" inputmode="numeric" min="13" max="95" value="${esc(d.age)}"></div>
-    <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"],["other","Other"]],d.sex)}</div></div>
+    <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"]],d.sex)}</div></div>
     <div class="grid g2 tight"><div><label for="w-bw">Body weight</label><div class="row nowrap"><input class="wbig" id="w-bw" type="number" inputmode="decimal" step="0.1" value="${bwShown}">${seg("unit",[["lb","lb"],["kg","kg"]],unit)}</div></div>
     <div><label for="w-h">Height, optional (${unit==="kg"?"cm":"in"})</label><input class="wbig" id="w-h" type="number" inputmode="decimal" value="${hShown}" placeholder="—"></div></div>
     <p class="small muted">Used only to scale your suggested starting weights. Sex and age adjust them conservatively.</p>`;

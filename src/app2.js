@@ -52,7 +52,7 @@ function renderProfile(){
     <label for="pf-name">Name</label><input id="pf-name" data-draft="name" value="${esc(d.name)}" placeholder="e.g. Alex" autocomplete="off">
     <div class="grid g2 tight">
      <div><label for="pf-age">Age</label><input id="pf-age" type="number" min="13" max="95" inputmode="numeric" data-draft="age" value="${esc(d.age)}"></div>
-     <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"],["other","Other"]],d.sex)}</div>
+     <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"]],d.sex)}</div>
     </div>
     <div class="grid g2 tight">
      <div><label for="pf-bw">Body weight</label><div class="row nowrap"><input id="pf-bw" type="number" step="0.1" inputmode="decimal" data-draft="bw" value="${bwShown}">${seg("unit",[["lb","lb"],["kg","kg"]],d.unit)}</div></div>

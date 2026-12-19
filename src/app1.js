@@ -187,8 +187,14 @@ function storeProbe(){
 function sGet(k){ if(STORE.ok){ try{ return window.localStorage.getItem(k); }catch(e){ STORE.ok=false; STORE.why=(e&&e.name)||"unavailable"; } } return Object.prototype.hasOwnProperty.call(STORE.mem,k)?STORE.mem[k]:null; }
 function sSet(k,v){ if(STORE.ok){ try{ window.localStorage.setItem(k,v); return true; }catch(e){ STORE.ok=false; STORE.why=(e&&e.name)||"quota"; } } STORE.mem[k]=v; return false; }
 function sDel(k){ delete STORE.mem[k]; try{ window.localStorage.removeItem(k); }catch(e){} }
+/** Sex is Male or Female only. Older saves or imported backups may hold another value (e.g. "other"): fall back to the default ("male"). */
+function normSex(st){
+  let n=0;
+  if(st&&Array.isArray(st.profiles)) st.profiles.forEach(p=>{ if(p&&typeof p==="object"&&p.sex!=="male"&&p.sex!=="female"){ p.sex="male"; n++; } });
+  return n;
+}
 function load(){
-  try{ const raw=sGet(KEY); if(raw){ state=Object.assign(blankState(),JSON.parse(raw)); if(!state.saved) state.saved={}; try{ if(repairLogs()) setTimeout(save,0); }catch(e){} return true; } }
+  try{ const raw=sGet(KEY); if(raw){ state=Object.assign(blankState(),JSON.parse(raw)); if(!state.saved) state.saved={}; let fixed=0; try{ fixed=normSex(state); }catch(e){} try{ if(repairLogs()) fixed++; }catch(e){} if(fixed) setTimeout(save,0); return true; } }
   catch(e){ console.warn("Could not read saved data",e); }
   return false;
 }
