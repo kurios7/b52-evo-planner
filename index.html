@@ -1708,8 +1708,14 @@ function storeProbe(){
 function sGet(k){ if(STORE.ok){ try{ return window.localStorage.getItem(k); }catch(e){ STORE.ok=false; STORE.why=(e&&e.name)||"unavailable"; } } return Object.prototype.hasOwnProperty.call(STORE.mem,k)?STORE.mem[k]:null; }
 function sSet(k,v){ if(STORE.ok){ try{ window.localStorage.setItem(k,v); return true; }catch(e){ STORE.ok=false; STORE.why=(e&&e.name)||"quota"; } } STORE.mem[k]=v; return false; }
 function sDel(k){ delete STORE.mem[k]; try{ window.localStorage.removeItem(k); }catch(e){} }
+/** Sex is Male or Female only. Older saves or imported backups may hold another value (e.g. "other"): fall back to the default ("male"). */
+function normSex(st){
+  let n=0;
+  if(st&&Array.isArray(st.profiles)) st.profiles.forEach(p=>{ if(p&&typeof p==="object"&&p.sex!=="male"&&p.sex!=="female"){ p.sex="male"; n++; } });
+  return n;
+}
 function load(){
-  try{ const raw=sGet(KEY); if(raw){ state=Object.assign(blankState(),JSON.parse(raw)); if(!state.saved) state.saved={}; try{ if(repairLogs()) setTimeout(save,0); }catch(e){} return true; } }
+  try{ const raw=sGet(KEY); if(raw){ state=Object.assign(blankState(),JSON.parse(raw)); if(!state.saved) state.saved={}; let fixed=0; try{ fixed=normSex(state); }catch(e){} try{ if(repairLogs()) fixed++; }catch(e){} if(fixed) setTimeout(save,0); return true; } }
   catch(e){ console.warn("Could not read saved data",e); }
   return false;
 }
@@ -2235,7 +2241,7 @@ function renderProfile(){
     <label for="pf-name">Name</label><input id="pf-name" data-draft="name" value="${esc(d.name)}" placeholder="e.g. Alex" autocomplete="off">
     <div class="grid g2 tight">
      <div><label for="pf-age">Age</label><input id="pf-age" type="number" min="13" max="95" inputmode="numeric" data-draft="age" value="${esc(d.age)}"></div>
-     <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"],["other","Other"]],d.sex)}</div>
+     <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"]],d.sex)}</div>
     </div>
     <div class="grid g2 tight">
      <div><label for="pf-bw">Body weight</label><div class="row nowrap"><input id="pf-bw" type="number" step="0.1" inputmode="decimal" data-draft="bw" value="${bwShown}">${seg("unit",[["lb","lb"],["kg","kg"]],d.unit)}</div></div>
@@ -2904,7 +2910,7 @@ function wizStep(step){
     <p class="small muted">Everything stays on this device. Nothing is uploaded.</p>`;
   case "body": return `<div class="kicker">Starting weights</div><h1 class="wq">A little about you.</h1><p class="whint">We filled in typical numbers. <b>Change them to yours</b>, because they set your starting weights.</p>
     <div class="grid g2 tight"><div><label for="w-age">Age</label><input class="wbig" id="w-age" type="number" inputmode="numeric" min="13" max="95" value="${esc(d.age)}"></div>
-    <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"],["other","Other"]],d.sex)}</div></div>
+    <div><label>Sex</label>${seg("sex",[["male","Male"],["female","Female"]],d.sex)}</div></div>
     <div class="grid g2 tight"><div><label for="w-bw">Body weight</label><div class="row nowrap"><input class="wbig" id="w-bw" type="number" inputmode="decimal" step="0.1" value="${bwShown}">${seg("unit",[["lb","lb"],["kg","kg"]],unit)}</div></div>
     <div><label for="w-h">Height, optional (${unit==="kg"?"cm":"in"})</label><input class="wbig" id="w-h" type="number" inputmode="decimal" value="${hShown}" placeholder="—"></div></div>
     <p class="small muted">Used only to scale your suggested starting weights. Sex and age adjust them conservatively.</p>`;
@@ -3652,7 +3658,7 @@ document.addEventListener("change",e=>{
   if(el.id==="progEx"){ ui.progEx=el.value; renderProgress(); return; }
   if(el.id==="vol"){ state.beepVol=+el.value; save(); return; }
   if(el.id==="importAll"){ const f=el.files[0]; if(!f) return; readFileText(f).then(async txt=>{ try{ const d=JSON.parse(txt); if(!d||!Array.isArray(d.profiles)) throw new Error("Not a B52 planner backup");
-      if(!await ask("Replace ALL current data (every profile, plan and log) with this backup? Anything not in the backup will be lost.","Replace all data",true)) return; delete d.app; delete d.exported; state=Object.assign(blankState(),d); if(!state.saved) state.saved={}; state.accepted=true; draft=null; save(); applyTheme(); render(); toast("Backup imported"); }catch(err){ alert("Couldn't import: "+err.message); } }); return; }
+      if(!await ask("Replace ALL current data (every profile, plan and log) with this backup? Anything not in the backup will be lost.","Replace all data",true)) return; delete d.app; delete d.exported; state=Object.assign(blankState(),d); if(!state.saved) state.saved={}; try{ normSex(state); }catch(e){} state.accepted=true; draft=null; save(); applyTheme(); render(); toast("Backup imported"); }catch(err){ alert("Couldn't import: "+err.message); } }); return; }
 });
 document.addEventListener("input",e=>{
   if(e.target.id==="w-exq"&&W){ W.exQ=e.target.value; W.exOpen=true; $("#w-exlist").innerHTML=wizExList(); return; }
