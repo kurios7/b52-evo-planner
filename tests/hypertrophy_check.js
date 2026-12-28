@@ -37,6 +37,21 @@ for(const st of STYLE_ORDER.filter(s=>s!=='ulf')){
   const p=generatePlan({id:'old',level:'beginner',sex:'female',age:40,bwLb:140,goals:['muscle'],minutes:45,days:4,style:st,custom:{}},3);
   ok(p.days.length===4, 'existing style '+st+' still generates');
 });
+// chest volume on 2-4 day 45-min hypertrophy plans
+for(const [st,split] of [['ulf','auto'],['girvan','auto'],['bodybuilding','auto'],['bodybuilding','fb'],['bodybuilding','ppl'],['bodybuilding','ul'],['bodybuilding','bro']]) for(const d of [2,3,4]){
+  const pr={id:'x',level:'intermediate',sex:'male',age:35,bwLb:180,goals:['muscle'],minutes:45,days:d,style:st,custom:{split}};
+  const p=generatePlan(pr,31+d);
+  const chest=p.days.reduce((s,day)=>s+day.items.filter(i=>!i.core&&EX[i.exId].m[0]==='chest').reduce((a,i)=>a+i.sets,0),0);
+  const times=p.days.map(day=>estimateDay(day,p,1,pr));
+  ok(chest>=9, st+'/'+split+' '+d+'d direct chest sets '+chest);
+  ok(times.every(t=>t<=46), st+'/'+split+' '+d+'d session times '+times.join(','));
+}
+for(const d of [3,4]){
+  const pr={id:'x',level:'intermediate',sex:'male',age:35,bwLb:180,goals:['muscle'],minutes:45,days:d,style:'bodybuilding',custom:{split:'ul'}};
+  const p=generatePlan(pr,31+d);
+  const rd=p.days.reduce((s,day)=>s+day.items.filter(i=>!i.core&&EX[i.exId].m[0]==='rear delts').reduce((a,i)=>a+i.sets,0),0);
+  ok(rd>=2, 'bodybuilding/ul '+d+'d direct rear-delt sets '+rd);
+}
 console.log('HYPERTROPHY CHECK bad',bad); if(bad) process.exit(1);
 `;
 require('vm').runInThisContext(code);
