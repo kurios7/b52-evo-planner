@@ -9,6 +9,7 @@ const MACHINE = {
   stackStep: 10,        // lb per pin hole (assumed from 17 plates totalling 170 lb)
   cableRatio: 2,        // 2:1 → handle feels about half the pin weight
   olyBar: 45,           // your own Olympic bar for rack / landmine work (assumed; not included)
+  ezBar: 15,            // typical EZ curl bar weight (lb); bars vary about 10–20 lb (assumed)
   plateStep: 2.5        // smallest plate per side assumed (lb)
 };
 const SPECS = [
@@ -27,6 +28,7 @@ const SPECS = [
   ["Landmine","360° landmine included (uses your own Olympic bar)","confirmed","Major Fitness Help Center"],
   ["Included attachments","Flex arms, sandwich J-hooks, safety spotter arms, plate holder, 360° landmine, adjustable foot plate, lat pulldown bar, straight bar, 2 nylon stirrup handles, T-bar, band pegs, dip bars","confirmed","Major Fitness Help Center"],
   ["Rope / ankle strap / Olympic bar / plates / bench","Not listed as included. The app assumes you have plates and a bench, and offers alternatives where a rope or ankle strap would normally be used.","assumed","Not in the included-accessories list"],
+  ["Dumbbells / EZ curl bar","Not part of the B52 EVO. The app assumes you have a pair of dumbbells and an EZ curl bar (counted as about 15 lb) and uses them for muscle-building accessories.","assumed","Added at your request"],
   ["Size","78.7 × 67.7 × 82.6 in (W×D×H); interior 43.0 × 55.2 in","confirmed","Major Fitness Help Center"]
 ];
 
@@ -35,7 +37,7 @@ const SPECS = [
    Day templates list movement-pattern slots; the engine fills them from the library.
    Slot: [pattern, role] role: "main" | "sec" | "acc" | "core" | "plyo" ; optional prefer station(s)
    ===================================================================== */
-const STYLE_ORDER = ["p90x","girvan","bodybuilding","hiit","strength","functional"];
+const STYLE_ORDER = ["p90x","girvan","bodybuilding","ulf","hiit","strength","functional"];
 const STYLES = {
   p90x:{line:"Fast circuits that keep changing — strength, cardio and yoga.",name:"Circuit Confusion",inspired:"P90X-inspired",
     blurb:"High-intensity circuits that rotate exercise variations every week (muscle confusion). Mixes strength, plyo/cardio and yoga/mobility days.",
@@ -52,6 +54,9 @@ const STYLES = {
   strength:{line:"Heavy Smith squat, bench and rows — low reps, big lifts.",name:"Strength Focus",inspired:"Powerbuilding / RPE-based",
     blurb:"Heavy Smith squat, bench, rows, press and RDL at lower reps with RPE targets, plus a few accessories.",
     rotate:0, fmt:"straight"},
+  ulf:{line:"Upper, Lower and Full Body — 3 days a week, about 45 minutes, every muscle twice a week.",name:"Upper / Lower / Full",inspired:"3-day hypertrophy split",
+    blurb:"Three 45-minute muscle-building days: Day 1 Upper Body, Day 2 Lower Body, Day 3 Full Body. Every major muscle is trained twice a week (upper muscles on Upper + Full Body, lower muscles on Lower + Full Body), with B52 EVO compounds plus dumbbell and EZ curl bar work, and supersets to fit the volume into 45 minutes. Always 3 days a week.",
+    rotate:0, fmt:"superset", fixedDays:3},
   functional:{line:"Athletic moves: landmine rotations, chops, single-leg and carries.",name:"Functional / Athletic",inspired:"Athletic performance",
     blurb:"Landmine rotations, cable chops, single-leg work, carries and power moves, in pairs and circuits.",
     rotate:2, fmt:"superset"}
@@ -60,71 +65,89 @@ const STYLES = {
 const D = (name,focus,type,slots,extra)=>Object.assign({name,focus,type,slots},extra||{});
 const DAYS = {
   // P90X-inspired
-  px_cb:D("Chest & Back","Push/pull circuit + abs","circuit",[["hpush","main"],["vpull","main"],["hpush","sec"],["hpull","sec"],["fly","acc"],["vpull","acc"],["hpush","acc"],["hpull","acc"],["core","core"],["rotation","core"]]),
+  px_cb:D("Chest & Back","Push/pull circuit + abs","circuit",[["hpush","main","smith_bench"],["vpull","main","lat_pulldown"],["hpush","sec","db_incline_press"],["hpull","sec","db_chest_supported_row"],["fly","acc","fly_mid"],["vpull","acc"],["hpush","acc"],["hpull","acc"],["core","core"],["rotation","core"]]),
   px_plyo:D("Plyo & Cardio","Jump & conditioning intervals","hiit",[["plyo","plyo"],["fullbody","plyo"],["plyo","plyo"],["lunge","plyo"],["plyo","plyo"],["fullbody","plyo"],["plyo","plyo"],["core","plyo"]]),
-  px_sa:D("Shoulders & Arms","Tri-set circuit","circuit",[["vpush","main"],["biceps","sec"],["triceps","sec"],["delts","acc"],["biceps","acc"],["triceps","acc"],["delts","acc"],["biceps","acc"],["triceps","acc"]]),
+  px_sa:D("Shoulders & Arms","Tri-set circuit","circuit",[["vpush","main","db_shoulder_press"],["biceps","sec","ez_curl"],["triceps","sec","ez_skullcrusher"],["delts","acc","db_lateral_raise"],["biceps","acc","db_incline_curl"],["triceps","acc","ez_oh_extension"],["delts","acc","db_rear_delt_fly"],["biceps","acc","db_hammer_curl"],["triceps","acc"]]),
   px_yoga:D("Yoga & Mobility","Flexibility, balance, breath","flex",[]),
-  px_lb:D("Legs & Back","Lower body + pulls","circuit",[["squat","main"],["vpull","main"],["lunge","sec"],["hpull","sec"],["hinge","acc"],["vpull","acc"],["calves","acc"],["glute","acc"],["core","core"]]),
+  px_lb:D("Legs & Back","Lower body + pulls","circuit",[["squat","main","smith_squat"],["vpull","main"],["lunge","sec","db_bulgarian"],["hpull","sec","db_one_arm_row"],["hinge","acc","db_rdl"],["vpull","acc"],["calves","acc","smith_calf"],["glute","acc","smith_hip_thrust"],["core","core"]]),
   px_core:D("Core & Kick Cardio","Core + cardio intervals","hiit",[["rotation","core"],["plyo","plyo"],["core","core"],["plyo","plyo"],["carry","core"],["plyo","plyo"],["rotation","core"],["core","core"]]),
-  px_total:D("Total Body Circuit","Full-body strength circuit","circuit",[["squat","main"],["hpush","main"],["hpull","sec"],["hinge","sec"],["vpush","acc"],["lunge","acc"],["core","core"],["rotation","core"]]),
+  px_total:D("Total Body Circuit","Full-body strength circuit","circuit",[["squat","main","smith_squat"],["hpush","main","db_incline_press"],["hpull","sec","db_chest_supported_row"],["hinge","sec","db_rdl"],["vpush","acc","db_shoulder_press"],["lunge","acc","db_reverse_lunge"],["core","core"],["rotation","core"]]),
   // Girvan-inspired
-  gv_lq:D("Lower — Quads","Squat focus, tempo","strength",[["squat","main","smith"],["lunge","sec"],["squat","sec"],["hinge","acc"],["glute","acc"],["calves","acc"]]),
-  gv_push:D("Upper — Push","Chest, shoulders, triceps","strength",[["hpush","main","smith"],["vpush","sec"],["fly","acc"],["delts","acc"],["triceps","acc"],["triceps","acc"]]),
-  gv_lg:D("Lower — Glutes & Hams","Hinge focus, tempo","strength",[["hinge","main","smith"],["glute","sec","smith"],["lunge","sec"],["hinge","acc"],["glute","acc"],["core","core"]]),
-  gv_pull:D("Upper — Pull","Back, rear delts, biceps","strength",[["vpull","main"],["hpull","sec"],["hpull","acc"],["delts","acc"],["biceps","acc"],["biceps","acc"]]),
-  gv_upper:D("Upper Body","Push + pull supersets","strength",[["hpush","main","smith"],["vpull","main"],["vpush","sec"],["hpull","sec"],["delts","acc"],["biceps","acc"],["triceps","acc"]]),
-  gv_full:D("Full Body","Total-body volume","strength",[["squat","main"],["hpush","sec"],["hpull","sec"],["hinge","sec"],["vpush","acc"],["core","core"]]),
-  gv_arms:D("Shoulders & Arms","Pump day, drop sets","strength",[["vpush","main"],["delts","sec"],["biceps","acc"],["triceps","acc"],["delts","acc"],["biceps","acc"],["triceps","acc"]]),
+  gv_lq:D("Lower — Quads","Squat focus, tempo","strength",[["squat","main","smith_squat"],["lunge","sec","db_bulgarian","B"],["hinge","sec","smith_rdl","B"],["calves","acc","smith_calf","C"],["glute","acc","smith_hip_thrust","C"]]),
+  gv_push:D("Upper — Push","Chest, shoulders, triceps","strength",[["hpush","main","smith_incline"],["hpush","sec","db_flat_press","B"],["fly","acc","fly_mid","B"],["delts","acc","db_lateral_raise","C"],["triceps","acc","ez_oh_extension","C"]]),
+  gv_lg:D("Lower — Glutes & Hams","Hinge focus, tempo","strength",[["hinge","main","smith_rdl"],["glute","sec","smith_hip_thrust","B"],["lunge","sec","db_reverse_lunge","B"],["squat","acc","smith_front_squat","C"],["calves","acc","db_calf_raise","C"]]),
+  gv_pull:D("Upper — Pull","Back, rear delts, biceps","strength",[["vpull","main","lat_pulldown"],["hpull","sec","db_chest_supported_row","B"],["delts","acc","db_rear_delt_fly","B"],["biceps","acc","db_incline_curl","C"],["biceps","acc","ez_curl","C"]]),
+  gv_upper:D("Upper Body","Push + pull supersets","strength",[["hpush","main","smith_incline","M"],["vpull","main","lat_pulldown","M"],["hpull","sec","db_chest_supported_row","B"],["delts","sec","db_lateral_raise","B"],["biceps","acc","ez_curl","C"],["triceps","acc","ez_skullcrusher","C"]]),
+  gv_full:D("Full Body","Total-body volume","strength",[["squat","main","smith_squat"],["hpush","sec","db_incline_press","B"],["hpull","sec","cable_seated_row","B"],["hinge","sec","db_rdl","C"],["delts","acc","db_lateral_raise","C"],["delts","acc","db_rear_delt_fly","D"],["calves","acc","db_calf_raise","D"]]),
+  gv_arms:D("Shoulders & Arms","Pump day, drop sets","strength",[["vpush","main","db_shoulder_press"],["delts","sec","db_lateral_raise","B"],["delts","sec","cable_face_pull","B"],["biceps","acc","ez_curl","C"],["triceps","acc","ez_oh_extension","C"],["biceps","acc","db_hammer_curl","D"],["triceps","acc","cable_pushdown","D"]]),
   // Bodybuilding
-  bb_push:D("Push","Chest, shoulders, triceps","strength",[["hpush","main","smith"],["hpush","sec"],["vpush","sec"],["fly","acc"],["delts","acc"],["triceps","acc"],["triceps","acc"]]),
-  bb_pull:D("Pull","Back, rear delts, biceps","strength",[["vpull","main"],["hpull","main"],["hpull","sec"],["delts","acc"],["traps","acc"],["biceps","acc"],["biceps","acc"]]),
-  bb_legs:D("Legs","Quads, hams, glutes, calves","strength",[["squat","main","smith"],["hinge","sec"],["lunge","sec"],["glute","acc"],["calves","acc"],["core","core"]]),
-  bb_upper:D("Upper","Push + pull","strength",[["hpush","main","smith"],["hpull","main"],["vpush","sec"],["vpull","sec"],["fly","acc"],["biceps","acc"],["triceps","acc"]]),
-  bb_lower:D("Lower","Squat + hinge","strength",[["squat","main","smith"],["hinge","main"],["lunge","sec"],["glute","acc"],["calves","acc"],["core","core"]]),
-  bb_fbA:D("Full Body A","Squat, press, row","strength",[["squat","main","smith"],["hpush","main"],["hpull","sec"],["delts","acc"],["biceps","acc"],["core","core"]]),
-  bb_fbB:D("Full Body B","Hinge, pull, press","strength",[["hinge","main","smith"],["vpull","main"],["vpush","sec"],["lunge","acc"],["triceps","acc"],["core","core"]]),
-  bb_chest:D("Chest","Bro split — chest","strength",[["hpush","main","smith"],["hpush","sec"],["fly","acc"],["fly","acc"],["triceps","acc"]]),
-  bb_back:D("Back","Bro split — back","strength",[["vpull","main"],["hpull","main"],["hpull","sec"],["vpull","acc"],["traps","acc"]]),
-  bb_shoulders:D("Shoulders","Bro split — delts","strength",[["vpush","main"],["delts","sec"],["delts","acc"],["delts","acc"],["traps","acc"]]),
-  bb_arms:D("Arms","Bro split — biceps & triceps","strength",[["biceps","main"],["triceps","main"],["biceps","acc"],["triceps","acc"],["biceps","acc"],["triceps","acc"]]),
+  bb_push:D("Push","Chest, shoulders, triceps","strength",[["hpush","main","smith_bench"],["hpush","sec","db_incline_press","B"],["delts","acc","db_lateral_raise","B"],["fly","acc","fly_low_high","C"],["triceps","acc","ez_skullcrusher","C"],["triceps","acc","cable_oh_triceps"]]),
+  bb_pull:D("Pull","Back, rear delts, biceps","strength",[["vpull","main","lat_pulldown"],["hpull","main","db_chest_supported_row"],["delts","acc","cable_face_pull","B"],["biceps","acc","ez_curl","B"],["biceps","acc","db_incline_curl","C"],["traps","acc","db_shrug","C"]]),
+  bb_legs:D("Legs","Quads, hams, glutes, calves","strength",[["squat","main","smith_squat"],["hinge","sec","db_rdl","B"],["lunge","sec","db_bulgarian","B"],["glute","acc","smith_hip_thrust","C"],["calves","acc","smith_calf","C"]]),
+  bb_upper:D("Upper","Push + pull","strength",[["hpush","main","smith_incline","M"],["hpull","main","db_chest_supported_row","M"],["vpull","sec","lat_pulldown","B"],["delts","sec","db_lateral_raise","B"],["biceps","acc","ez_curl","C"],["triceps","acc","ez_oh_extension","C"]]),
+  bb_lower:D("Lower","Squat + hinge","strength",[["squat","main","smith_squat"],["hinge","main","db_rdl"],["lunge","sec","db_bulgarian","B"],["calves","acc","smith_calf","B"],["glute","acc","smith_hip_thrust"]]),
+  bb_fbA:D("Full Body A","Squat, press, row","strength",[["squat","main","smith_squat"],["hpush","main","smith_incline"],["hpull","sec","db_chest_supported_row","B"],["hinge","sec","db_rdl","B"],["delts","acc","db_lateral_raise","C"],["biceps","acc","ez_curl","C"]]),
+  bb_fbB:D("Full Body B","Hinge, pull, press","strength",[["hinge","main","smith_rdl"],["hpush","main","db_flat_press"],["vpull","sec","lat_pulldown","B"],["lunge","sec","db_bulgarian","B"],["delts","acc","db_rear_delt_fly"],["triceps","acc","ez_oh_extension","C"],["calves","acc","db_calf_raise","C"]]),
+  bb_chest:D("Chest","Bro split — chest","strength",[["hpush","main","smith_bench"],["hpush","sec","db_incline_press","B"],["fly","acc","fly_mid","B"],["triceps","acc","ez_skullcrusher","C"],["delts","acc","db_lateral_raise","C"]]),
+  bb_back:D("Back","Bro split — back","strength",[["vpull","main","lat_pulldown"],["hpull","main","db_chest_supported_row"],["hpull","sec","db_one_arm_row","B"],["delts","acc","db_rear_delt_fly","B"],["biceps","acc","ez_curl"]]),
+  bb_shoulders:D("Shoulders","Bro split — delts","strength",[["vpush","main","db_shoulder_press"],["delts","sec","db_lateral_raise","B"],["delts","acc","cable_face_pull","B"],["delts","acc","cable_lateral","C"],["traps","acc","db_shrug","C"]]),
+  bb_arms:D("Arms","Bro split — biceps & triceps","strength",[["biceps","main","ez_curl","M"],["triceps","main","ez_skullcrusher","M"],["biceps","acc","db_incline_curl","B"],["triceps","acc","ez_oh_extension","B"],["biceps","acc","db_hammer_curl","C"],["triceps","acc","cable_pushdown","C"]]),
+  // Upper / Lower / Full (3 days, ~45 min)
+  ulf_upper:D("Upper Body","Chest, back, shoulders, arms","strength",[
+    ["hpush","main","smith_incline","M"],["hpull","main","db_chest_supported_row","M"],
+    ["vpull","sec","lat_pulldown","A"],["delts","sec","db_lateral_raise","A"],
+    ["biceps","acc","ez_curl","B"],["triceps","acc","ez_skullcrusher","B"],
+    ["delts","acc","db_rear_delt_fly"]]),
+  ulf_lower:D("Lower Body","Quads, hamstrings, glutes, calves","strength",[
+    ["squat","main","smith_squat","M"],["hinge","main","db_rdl","M"],
+    ["lunge","sec","db_bulgarian","A"],["calves","sec","smith_calf","A"],
+    ["glute","acc","smith_hip_thrust"]]),
+  ulf_full:D("Full Body","Whole body: squat, hinge, press, pull, arms","strength",[
+    ["hpush","main","db_incline_press","M"],["hinge","main","smith_rdl","M"],
+    ["squat","sec","smith_front_squat","A"],["hpull","sec","cable_seated_row","A"],
+    ["delts","acc","db_rear_delt_fly","B"],["delts","acc","db_lateral_raise","B"],
+    ["biceps","acc","db_hammer_curl","C"],["triceps","acc","ez_oh_extension","C"],
+    ["calves","acc","db_calf_raise"]]),
   // HIIT
-  hi_a:D("Metabolic Full Body A","Timed stations","hiit",[["squat","plyo"],["hpush","plyo"],["plyo","plyo"],["hpull","plyo"],["fullbody","plyo"],["core","plyo"],["plyo","plyo"],["rotation","plyo"]]),
-  hi_lower:D("Lower Burn","Legs + cardio","hiit",[["squat","plyo"],["plyo","plyo"],["lunge","plyo"],["glute","plyo"],["plyo","plyo"],["hinge","plyo"],["plyo","plyo"],["core","plyo"]]),
-  hi_upper:D("Upper + Core Burn","Push/pull + core","hiit",[["hpush","plyo"],["hpull","plyo"],["plyo","plyo"],["vpush","plyo"],["vpull","plyo"],["core","plyo"],["rotation","plyo"],["plyo","plyo"]]),
-  hi_b:D("Metabolic Full Body B","Landmine + cable complex","hiit",[["fullbody","plyo","landmine"],["rotation","plyo"],["plyo","plyo"],["lunge","plyo"],["hpull","plyo"],["plyo","plyo"],["carry","plyo"],["core","plyo"]]),
+  hi_a:D("Metabolic Full Body A","Timed stations","hiit",[["squat","plyo","smith_squat"],["hpush","plyo","db_flat_press"],["plyo","plyo"],["hpull","plyo","db_chest_supported_row"],["hinge","plyo","db_rdl"],["core","plyo"],["plyo","plyo"],["rotation","plyo"]]),
+  hi_lower:D("Lower Burn","Legs + cardio","hiit",[["squat","plyo","db_goblet_squat"],["plyo","plyo"],["lunge","plyo","db_reverse_lunge"],["glute","plyo","smith_hip_thrust"],["plyo","plyo"],["hinge","plyo","db_rdl"],["calves","plyo","db_calf_raise"],["core","plyo"]]),
+  hi_upper:D("Upper + Core Burn","Push/pull + core","hiit",[["hpush","plyo","db_incline_press"],["hpull","plyo","db_one_arm_row"],["plyo","plyo"],["vpush","plyo","db_shoulder_press"],["vpull","plyo","lat_pulldown"],["delts","plyo","db_lateral_raise"],["biceps","plyo","ez_curl"],["triceps","plyo","ez_skullcrusher"]]),
+  hi_b:D("Metabolic Full Body B","Landmine + cable complex","hiit",[["fullbody","plyo","landmine"],["rotation","plyo"],["hinge","plyo","db_rdl"],["lunge","plyo","db_bulgarian"],["hpull","plyo","db_chest_supported_row"],["delts","plyo","db_rear_delt_fly"],["hpush","plyo","db_flat_press"],["core","plyo"]]),
   // Strength
-  st_sq:D("Squat Day","Heavy Smith squat","strength",[["squat","main","smith"],["hpush","sec","smith"],["hpull","sec"],["lunge","acc"],["core","core"]]),
-  st_bench:D("Bench Day","Heavy Smith bench","strength",[["hpush","main","smith"],["hpull","main","smith"],["vpush","sec"],["triceps","acc"],["delts","acc"]]),
-  st_hinge:D("Hinge Day","Heavy RDL / hip thrust","strength",[["hinge","main","smith"],["vpull","sec"],["glute","sec","smith"],["hpull","acc"],["core","core"]]),
-  st_press:D("Press Day","Overhead strength","strength",[["vpush","main","smith"],["vpull","main"],["hpush","sec"],["biceps","acc"],["delts","acc"]]),
-  st_upper:D("Upper Strength","Bench + row","strength",[["hpush","main","smith"],["hpull","main","smith"],["vpush","sec"],["vpull","sec"],["triceps","acc"],["biceps","acc"]]),
-  st_lower:D("Lower Strength","Squat + RDL","strength",[["squat","main","smith"],["hinge","main","smith"],["lunge","sec"],["calves","acc"],["core","core"]]),
-  st_acc:D("Accessory / Weak Points","Arms, delts, core","strength",[["delts","acc"],["biceps","acc"],["triceps","acc"],["glute","acc"],["rotation","core"],["core","core"]]),
+  st_sq:D("Squat Day","Heavy Smith squat + upper accessories","strength",[["squat","main","smith_squat"],["hpush","sec","smith_bench"],["hpull","sec","db_chest_supported_row"],["lunge","acc","db_bulgarian","A"],["calves","acc","smith_calf","A"]]),
+  st_bench:D("Bench Day","Heavy Smith bench + back & arms","strength",[["hpush","main","smith_bench"],["hpull","main","smith_row"],["delts","acc","db_lateral_raise","A"],["triceps","acc","ez_skullcrusher","A"],["biceps","acc","ez_curl"]]),
+  st_hinge:D("Hinge Day","Heavy RDL + pull & glutes","strength",[["hinge","main","smith_rdl"],["vpull","sec","lat_pulldown"],["glute","sec","smith_hip_thrust"],["delts","acc","db_rear_delt_fly","A"],["calves","acc","db_calf_raise","A"]]),
+  st_press:D("Press Day","Overhead strength + arms","strength",[["vpush","main","smith_ohp"],["vpull","main","lat_pulldown"],["hpush","sec","db_incline_press"],["delts","acc","db_lateral_raise","A"],["biceps","acc","db_incline_curl","A"]]),
+  st_upper:D("Upper Strength","Bench + row + arms","strength",[["hpush","main","smith_bench"],["hpull","main","db_chest_supported_row"],["vpush","sec","db_shoulder_press","A"],["vpull","sec","lat_pulldown","A"],["triceps","acc","ez_oh_extension","B"],["biceps","acc","ez_curl","B"]]),
+  st_lower:D("Lower Strength","Squat + RDL","strength",[["squat","main","smith_squat"],["hinge","main","db_rdl"],["lunge","sec","db_bulgarian","A"],["calves","acc","smith_calf","A"],["glute","acc","smith_hip_thrust"]]),
+  st_acc:D("Accessory / Weak Points","Arms, delts, calves, core","strength",[["delts","acc","db_lateral_raise","A"],["delts","acc","db_rear_delt_fly","A"],["biceps","acc","ez_curl","B"],["triceps","acc","ez_skullcrusher","B"],["calves","acc","db_calf_raise"]]),
   // Functional
-  fn_power:D("Power & Rotation","Landmine + chops","circuit",[["fullbody","main","landmine"],["rotation","sec"],["plyo","plyo"],["rotation","sec","landmine"],["squat","acc"],["core","core"]]),
-  fn_single:D("Single-Leg & Carry","Balance and stability","strength",[["lunge","main"],["hinge","sec","landmine"],["carry","sec"],["lunge","acc"],["hpull","acc"],["rotation","core"]]),
-  fn_pushpull:D("Athletic Push-Pull","Unilateral upper","strength",[["vpush","main","landmine"],["hpull","main"],["hpush","sec"],["vpull","sec"],["rotation","core"],["carry","core"]]),
-  fn_circuit:D("Athletic Circuit","Full-body circuit","circuit",[["fullbody","main"],["lunge","sec"],["hpull","sec"],["plyo","plyo"],["rotation","core"],["carry","core"]])
+  fn_power:D("Power & Rotation","Landmine + chops","circuit",[["fullbody","main","landmine"],["rotation","sec"],["hinge","sec","db_rdl"],["rotation","sec","landmine"],["squat","acc","db_goblet_squat"],["delts","acc","db_rear_delt_fly"],["core","core"]]),
+  fn_single:D("Single-Leg & Carry","Balance and stability","strength",[["lunge","main","db_bulgarian"],["hinge","sec","db_rdl","B"],["carry","sec","cable_suitcase_march","B"],["lunge","acc","db_reverse_lunge","C"],["hpull","acc","db_one_arm_row","C"],["calves","acc","db_calf_raise"],["rotation","core"]]),
+  fn_pushpull:D("Athletic Push-Pull","Unilateral upper","strength",[["vpush","main","landmine"],["hpull","main","db_one_arm_row"],["hpush","sec","db_incline_press","B"],["vpull","sec","lat_pulldown","B"],["delts","acc","db_rear_delt_fly","C"],["biceps","acc","db_hammer_curl","C"],["triceps","acc","ez_oh_extension"],["rotation","core"]]),
+  fn_circuit:D("Athletic Circuit","Full-body circuit","circuit",[["fullbody","main"],["lunge","sec","db_reverse_lunge"],["hpull","sec","db_chest_supported_row"],["hinge","acc","db_rdl"],["hpush","acc","db_flat_press"],["plyo","plyo"],["rotation","core"],["carry","core"]]),
 };
 /** Which day templates to use for a style + days/week (+ customization). */
 function styleDays(style,n,cust){
   const cardio=cust.cardio!==false, flex=cust.flex!==false;
   let k;
   switch(style){
+    case "ulf":
+      k=["ulf_upper","ulf_lower","ulf_full"]; break;
     case "p90x":
       k={2:["px_cb","px_lb"],3:["px_cb","px_lb","px_sa"],4:["px_cb","px_plyo","px_sa","px_lb"],5:["px_cb","px_plyo","px_sa","px_yoga","px_lb"],6:["px_cb","px_plyo","px_sa","px_yoga","px_lb","px_core"]}[n];
       if(!cardio) k=k.map(x=>x==="px_plyo"?"px_total":x==="px_core"?"px_total":x);
       if(!flex) k=k.map(x=>x==="px_yoga"?"px_total":x);
       break;
     case "girvan":
-      k={2:["gv_full","gv_full"],3:["gv_lq","gv_upper","gv_lg"],4:["gv_lq","gv_push","gv_lg","gv_pull"],5:["gv_lq","gv_push","gv_lg","gv_pull","gv_arms"],6:["gv_lq","gv_push","gv_lg","gv_pull","gv_arms","gv_full"]}[n]; break;
+      k={2:["gv_full","gv_full"],3:["gv_upper","gv_lq","gv_full"],4:["gv_lq","gv_push","gv_lg","gv_pull"],5:["gv_lq","gv_push","gv_lg","gv_pull","gv_arms"],6:["gv_lq","gv_push","gv_lg","gv_pull","gv_arms","gv_full"]}[n]; break;
     case "bodybuilding":{
       const sp=cust.split||"auto";
       if(sp==="bro") k={2:["bb_fbA","bb_fbB"],3:["bb_chest","bb_back","bb_legs"],4:["bb_chest","bb_back","bb_legs","bb_arms"],5:["bb_chest","bb_back","bb_legs","bb_shoulders","bb_arms"],6:["bb_chest","bb_back","bb_legs","bb_shoulders","bb_arms","bb_fbA"]}[n];
       else if(sp==="ppl") k={2:["bb_upper","bb_lower"],3:["bb_push","bb_pull","bb_legs"],4:["bb_push","bb_pull","bb_legs","bb_upper"],5:["bb_push","bb_pull","bb_legs","bb_upper","bb_lower"],6:["bb_push","bb_pull","bb_legs","bb_push","bb_pull","bb_legs"]}[n];
       else if(sp==="ul") k={2:["bb_upper","bb_lower"],3:["bb_upper","bb_lower","bb_fbA"],4:["bb_upper","bb_lower","bb_upper","bb_lower"],5:["bb_upper","bb_lower","bb_upper","bb_lower","bb_arms"],6:["bb_upper","bb_lower","bb_upper","bb_lower","bb_upper","bb_lower"]}[n];
       else if(sp==="fb") k={2:["bb_fbA","bb_fbB"],3:["bb_fbA","bb_fbB","bb_fbA"],4:["bb_fbA","bb_fbB","bb_fbA","bb_fbB"],5:["bb_fbA","bb_fbB","bb_fbA","bb_fbB","bb_arms"],6:["bb_fbA","bb_fbB","bb_fbA","bb_fbB","bb_fbA","bb_fbB"]}[n];
-      else k={2:["bb_fbA","bb_fbB"],3:["bb_push","bb_pull","bb_legs"],4:["bb_upper","bb_lower","bb_upper","bb_lower"],5:["bb_push","bb_pull","bb_legs","bb_upper","bb_lower"],6:["bb_push","bb_pull","bb_legs","bb_push","bb_pull","bb_legs"]}[n];
+      else k={2:["bb_fbA","bb_fbB"],3:["bb_upper","bb_lower","bb_fbB"],4:["bb_upper","bb_lower","bb_upper","bb_lower"],5:["bb_push","bb_pull","bb_legs","bb_upper","bb_lower"],6:["bb_push","bb_pull","bb_legs","bb_push","bb_pull","bb_legs"]}[n];
       break;}
     case "hiit":
       k={2:["hi_a","hi_b"],3:["hi_a","hi_lower","hi_upper"],4:["hi_a","hi_lower","hi_upper","hi_b"],5:["hi_a","hi_lower","hi_upper","hi_b","px_yoga"],6:["hi_a","hi_lower","hi_upper","hi_b","px_core","px_yoga"]}[n];
@@ -243,15 +266,20 @@ function prescribe(style,day,role,ex,profile){
   } else if(style==="strength"){
     if(role==="main") r={sets:lvl==="beginner"?3:4,lo:lvl==="beginner"?6:lvl==="advanced"?3:4,hi:lvl==="beginner"?8:lvl==="advanced"?5:6,rest:lvl==="beginner"?120:180,tempo:"2-0-1",rpe:base};
     else if(role==="sec") r={sets:3,lo:6,hi:8,rest:120,tempo:"2-0-1",rpe:base};
-    else r={sets:3,lo:8,hi:12,rest:75,tempo:"2-0-1",rpe:base+0.5};
+    else r={sets:3,lo:10,hi:15,rest:60,tempo:"2-0-1",rpe:base+0.5};
   } else if(style==="girvan"){
-    r={sets:role==="main"?4:3,lo:role==="main"?8:10,hi:role==="main"?10:12,rest:role==="main"?90:60,tempo:"3-1-1",rpe:base+0.5};
+    r={sets:role==="main"&&(+profile.minutes||45)>50?4:3,lo:role==="main"?8:10,hi:role==="main"?10:12,rest:role==="main"?90:60,tempo:"3-1-1",rpe:base+0.5};
   } else if(style==="p90x"){
     r={fmt:"circuit",sets:lvl==="beginner"?2:3,lo:8,hi:12,rest:20,tempo:"2-0-1",rpe:base};
     if(role==="core") Object.assign(r,{lo:12,hi:20});
   } else if(style==="functional"){
     r={sets:3,lo:role==="main"?6:8,hi:role==="main"?8:12,rest:role==="main"?75:45,tempo:"2-0-X",rpe:base};
     if(day.type==="circuit") r.fmt="circuit";
+  } else if(style==="ulf"){ // Upper / Lower / Full: hypertrophy, rest kept moderate so the supersets fit in 45 min
+    r={sets:3,lo:role==="main"?6:8,hi:role==="main"?10:12,rest:role==="main"?75:60,tempo:"2-0-1",rpe:base+0.5};
+    if(role==="sec") Object.assign(r,{rest:45});
+    if(role==="acc") Object.assign(r,{sets:3,lo:10,hi:15,rest:30});
+    if(lvl==="beginner") r.sets=3;
   } else { // bodybuilding
     r={sets:role==="main"?4:3,lo:role==="main"?6:8,hi:role==="main"?10:12,rest:role==="main"?120:75,tempo:"2-1-1",rpe:base+0.5};
     if(role==="acc") Object.assign(r,{lo:10,hi:15,rest:60});
@@ -273,8 +301,29 @@ function prescribe(style,day,role,ex,profile){
 }
 
 /** Pick an exercise for a slot. */
+/** Hypertrophy quality of each exercise (higher = better muscle-building choice for its pattern).
+    Loaded, stable, deep-stretch movements score highest; unloaded or awkward options score low. */
+const HYPER_Q={
+  smith_squat:3,smith_front_squat:2.5,rack_squat:1.5,smith_sumo_squat:1.5,lm_squat:1,cable_goblet:1,db_goblet_squat:1.5,bw_squat:-3,
+  smith_bulgarian:2.5,db_bulgarian:3,smith_rev_lunge:2,db_reverse_lunge:2.5,smith_split_squat:2,cable_rev_lunge:1.5,lm_rev_lunge:1.5,bw_lunge:-1,
+  smith_rdl:3,db_rdl:3,cable_rdl:2,lm_rdl:2,cable_pull_through:1.5,smith_good_morning:0.5,rack_pull:1,
+  smith_hip_thrust:3,cable_kickback:1,glute_bridge:-1,
+  smith_incline:3,smith_bench:3,db_incline_press:3,db_flat_press:3,cable_press:1.5,cable_1arm_press:1,smith_close_grip:1.5,rack_dip:1.5,pushup:-1.5,smith_incline_pushup:-1.5,
+  smith_ohp:2.5,db_shoulder_press:3,db_arnold_press:2,cable_shoulder_press:2,lm_press:1.5,smith_shoulder_shrug_press:0.5,
+  lat_pulldown:3,pullup:2.5,neutral_pullup:2.5,chinup:2.5,cable_1arm_pulldown:2,cable_straight_arm:2,pullup_negative:-1,
+  cable_seated_row:3,db_chest_supported_row:3,smith_row:2,cable_1arm_row:2.5,db_one_arm_row:2.5,lm_row:2,lm_meadows:2,smith_inverted_row:0.5,
+  fly_mid:2.5,fly_low_high:2.5,fly_high_low:2,
+  cable_lateral:3,db_lateral_raise:3,cable_rear_delt:2.5,db_rear_delt_fly:2.5,cable_face_pull:2.5,cable_y_raise:1,smith_upright_row:0.5,cable_upright_row:0.5,rack_band_pullapart:0.5,
+  ez_curl:3,db_incline_curl:3,cable_bayesian:3,cable_curl:2.5,db_curl:2.5,ez_preacher_curl:2.5,db_hammer_curl:2,cable_hammer:2,cable_high_curl:1.5,ez_reverse_curl:0,
+  cable_oh_triceps:3,ez_oh_extension:3,ez_skullcrusher:3,cable_pushdown:2.5,
+  smith_calf:3,db_calf_raise:2.5,smith_shrug:2,db_shrug:2
+};
+const HYPERTROPHY_STYLES=new Set(["bodybuilding","girvan","ulf"]);
 function pickEx(pattern,ctx,prefer){
   const cust=ctx.cust, fav=new Set(cust.favorites||[]), exc=new Set(cust.excluded||[]);
+  // a slot may name an exact exercise (fixed programs); use it unless the user skipped it
+  if(prefer&&EX[prefer]&&!exc.has(prefer)&&!ctx.dayUsed.has(prefer)) return EX[prefer];
+  if(prefer&&EX[prefer]) prefer=null;
   let c=LIBRARY.filter(e=>e.p===pattern&&!exc.has(e.id));
   if(!c.length) c=LIBRARY.filter(e=>e.p===pattern);
   if(ctx.hiit) c=c.filter(e=>e.ld.t!=="bar"&&!["smith_rdl","smith_hip_thrust","smith_bench","smith_incline","smith_ohp"].includes(e.id)).concat([]);
@@ -289,6 +338,8 @@ function pickEx(pattern,ctx,prefer){
     if(ctx.level==="beginner"&&HARD.has(e.id)) s-=5;
     if(ctx.level==="advanced"&&HARD.has(e.id)) s+=1;
     if(e.ld.t==="bar") s-=1.5;                   // needs your own Olympic bar
+    if(ctx.hyper){ s+=(HYPER_Q[e.id]||0)*1.1; if(e.ld.t==="bw"&&!["pullup","chinup","neutral_pullup","rack_dip"].includes(e.id)) s-=2; }
+    else if(!ctx.hiit&&e.ld.t==="bw"&&!["pullup","chinup","neutral_pullup","rack_dip"].includes(e.id)) s-=1.5;
     return [s,e];
   }).sort((a,b)=>b[0]-a[0]);
   return scored[0][1];
@@ -297,6 +348,19 @@ function pickEx(pattern,ctx,prefer){
 function altsFor(exId,cust,n){
   const e=EX[exId], exc=new Set((cust&&cust.excluded)||[]);
   return LIBRARY.filter(x=>x.p===e.p&&x.id!==exId&&!exc.has(x.id)).map(x=>x.id).slice(0,n||99);
+}
+
+/** Superset accessory pairs (different muscles, e.g. biceps + triceps, side delts + rear delts, calves + abs)
+    so a day keeps its hypertrophy volume inside the time budget. Main lifts stay straight sets. */
+function pairAccessories(day){
+  const cand=day.items.filter(x=>x.role==="acc"&&!x.core&&x.fmt==="straight");
+  let g=0;
+  for(let j=0;j+1<cand.length;j+=2){
+    const a=cand[j], b=cand[j+1];
+    if(day.items.indexOf(b)!==day.items.indexOf(a)+1) continue;       // only pair neighbours
+    const L=String.fromCharCode(65+(g++));
+    a.fmt="superset"; a.grp=L+"1"; b.fmt="superset"; b.grp=L+"2";
+  }
 }
 
 /** Generate a full plan for a profile. */
@@ -308,13 +372,14 @@ function generatePlan(profile,seed){
   const days=tpls.map((t,i)=>{
     const day={id:uid(),name:t.name,focus:t.focus,type:t.type,tpl:t.tpl,items:[],flex:null};
     if(t.type==="flex"){ day.flex=FLEX.slice(); }
-    const ctx={cust,rand,used,dayUsed:new Set(),level:profile.level,hiit:t.type==="hiit"};
+    const ctx={cust,rand,used,dayUsed:new Set(),level:profile.level,hiit:t.type==="hiit",hyper:HYPERTROPHY_STYLES.has(style)&&t.type!=="hiit"};
     const coreOn=cust.core!==false;
-    t.slots.forEach(([pat,role,prefer],si)=>{
+    t.slots.forEach(([pat,role,prefer,ss],si)=>{
       if(coreOn&&role==="core") return;     // replaced by the core finisher at the end of the day
       const ex=pickEx(pat,ctx,prefer); ctx.dayUsed.add(ex.id); used[ex.id]=(used[ex.id]||0)+1;
       const rx=prescribe(style,t,role,ex,profile);
       const item=Object.assign({uid:uid(),exId:ex.id,role},rx);
+      if(ss) item.ss=ss;
       // weekly rotation alternatives (muscle confusion) for styles that rotate
       if(STYLES[style].rotate) item.alts=altsFor(ex.id,cust).sort(()=>rand()-.5).slice(0,2);
       day.items.push(item);
@@ -325,11 +390,16 @@ function generatePlan(profile,seed){
       for(let j=0;j+1<rest.length;j+=2){ const L=String.fromCharCode(65+(++g)); rest[j].fmt="superset"; rest[j].grp=L+"1"; rest[j+1].fmt="superset"; rest[j+1].grp=L+"2"; }
       if(style==="girvan"){ const last=[...day.items].reverse().find(x=>["delts","biceps","triceps","fly","calves","glute"].includes(EX[x.exId].p)); if(last) last.drop=true; }
     }
+    if(day.items.some(x=>x.ss)){    // explicit superset groups from the day template
+      const groups={}; day.items.forEach(x=>{ if(x.ss) (groups[x.ss]=groups[x.ss]||[]).push(x); });
+      Object.keys(groups).forEach(g=>{ if(groups[g].length>1) groups[g].forEach((x,j)=>{ x.fmt="superset"; x.grp=g+(j+1); }); });
+      day.items.forEach(x=>{ delete x.ss; });
+    } else if((style==="bodybuilding"||style==="strength")&&t.type==="strength") pairAccessories(day);
     if(style==="bodybuilding"){ const last=[...day.items].reverse().find(x=>x.role==="acc"); if(last&&profile.level!=="beginner") last.drop=true; }
     // optional cardio finisher (cardio toggle on, and goals include fat loss/endurance)
     day.finisher=(cust.cardio!==false&&t.type!=="flex"&&t.type!=="hiit"&&((profile.goals||[]).some(g=>g==="fat"||g==="endurance")||style==="p90x"))?finisherFor(profile,rand):null;
     if(coreOn) addCoreFinisher(day,i,profile,ctx);
-    day.warmup=warmupFor(day,style); day.cooldown=cooldownFor(day,cust);
+    day.warmup=warmupFor(day,style); day.cooldown=cooldownFor(day,cust,style);
     day.rounds=t.type==="circuit"||t.type==="hiit"?roundsFor(profile,t.type):null;
     return day;
   });
@@ -365,7 +435,9 @@ function addCoreFinisher(day,i,profile,ctx){
   const exc=new Set((ctx.cust.excluded||[]).concat(lvl==="beginner"?["hanging_leg_raise"]:[]));
   if(light) exc.add("cable_crunch");                                    // no heavy loaded flexion after squats/deadlifts
   if(day.type==="flex"){ ["cable_pallof","cable_chop_high","cable_chop_low","lm_rotation","cable_crunch","lm_rollout"].forEach(x=>exc.add(x)); }
-  const n=light||(+profile.minutes||45)<40?2:3;
+  const hyperDay=HYPERTROPHY_STYLES.has(profile.style)&&day.type==="strength"&&(+profile.minutes||45)<=50;
+  const ulfDay=profile.style==="ulf";
+  const n=ulfDay?2:light||hyperDay||(+profile.minutes||45)<40?2:3;      // hypertrophy days at ≤50 min keep 2 core moves so lifting volume fits
   const cats=CORE_ROTA[i%CORE_ROTA.length].slice(0,n);
   day.items=day.items.filter(it=>!it.core);
   cats.forEach(c=>{
@@ -374,14 +446,15 @@ function addCoreFinisher(day,i,profile,ctx){
     const fav=new Set(ctx.cust.favorites||[]);
     const scored=pool.map(id=>({id,s:ctx.rand()*2+(fav.has(id)?6:0)-(ctx.used[id]||0)*3})).sort((a,b)=>b.s-a.s);
     const ex=EX[scored[0].id]; ctx.dayUsed.add(ex.id); ctx.used[ex.id]=(ctx.used[ex.id]||0)+1;
-    day.items.push(Object.assign({uid:uid(),exId:ex.id,cat:c},coreRx(ex,light,lvl)));
+    const rx=coreRx(ex,light,lvl); if(hyperDay) rx.sets=2; if(ulfDay) rx.sets=2;
+    day.items.push(Object.assign({uid:uid(),exId:ex.id,cat:c},rx));
   });
   // keep the finisher in the 5-8 min window (lighter days may come in a little under)
   const core=day.items.filter(it=>it.core); let g=0;
   core.forEach(it=>{ if(core.length>=3) it.sets=Math.min(it.sets,2); });
   if(core.length>2&&coreMinutes(core)>8){ const x=core.pop(); day.items.splice(day.items.indexOf(x),1); ctx.dayUsed.delete(x.exId); core.forEach(it=>it.sets=Math.max(it.sets,light||lvl==="beginner"?2:3)); }
   while(coreMinutes(core)>8&&g++<12){ const big=core.filter(it=>it.sets>2).sort((a,b)=>b.sets-a.sets)[0]; if(!big) break; big.sets--; }
-  g=0; while(!light&&coreMinutes(core)<5&&g++<6){ const sm=core.filter(it=>it.sets<3).sort((a,b)=>a.sets-b.sets)[0]; if(!sm) break; sm.sets++; }
+  g=0; while(!light&&!hyperDay&&coreMinutes(core)<5&&g++<6){ const sm=core.filter(it=>it.sets<3).sort((a,b)=>a.sets-b.sets)[0]; if(!sm) break; sm.sets++; }
   day.coreLight=light;
 }
 /** Add the core finisher to an existing plan in place (keeps the user's edits and history). */
@@ -424,6 +497,7 @@ function warmupFor(day,style){
   const em=dayEmphasis(day);
   if(em==="flex") return WARM.flex.slice();
   const w=WARM.general.slice();
+  if(style==="ulf"){ const main=day.items.find(i=>i.role==="main"); if(main){ const e=EX[main.exId]; w.push(`Ramp-up sets on ${e.n}: easy × 10, then a medium effort × 5`); } return w; }
   if(em==="lower"||em==="hinge") w.push(...WARM[em].slice(0,3));
   else if(em==="upper") w.push(...WARM.upper.slice(0,3));
   else if(em==="cardio") w.push(...WARM.cardio.slice(0,3));
@@ -432,10 +506,11 @@ function warmupFor(day,style){
   if(main&&day.type!=="hiit"){ const e=EX[main.exId]; w.push(`Ramp-up sets on ${e.n}: ${e.ld.t==="smith"?"empty Smith bar (≈40 lb) × 10, then about 50% × 6, then 75% × 3":e.ld.t==="cable"||e.ld.t==="cable2"?"light pin × 12, then a medium pin × 6":"easy × 10, then a medium effort × 5"}`); }
   return w;
 }
-function cooldownFor(day,cust){
+function cooldownFor(day,cust,style){
   const em=dayEmphasis(day);
   const c=(em==="lower"||em==="hinge")?COOL.lower:em==="upper"?COOL.upper:em==="cardio"?COOL.cardio:COOL.full;
-  return c.slice(0,cust.flex===false?2:4);
+  if(style==="ulf") return c.slice(0,1);   // 45-min Upper / Lower / Full keeps one stretch so the lifting volume fits
+  return c.slice(0,cust.flex===false||HYPERTROPHY_STYLES.has(style)?2:4);
 }
 
 /** Week-specific numbers for an item (progression block + deload). */
@@ -491,6 +566,19 @@ function suggestLoad(item,profile){
     const per=x=>side(x)<=0?"empty bar":`${kg?Math.round(toKg(side(x))*4)/4+" kg":side(x)+" lb"}/side`;
     return {kind:t,value:Math.round(b),text:`${span(a,b,fmtW)} total · ${label} + ${per(a)} → ${per(b)}`};
   }
+  if(t==="db"){
+    const step=kg?toLb(2):5, mn=kg?toLb(2):5;
+    const d=v=>Math.max(mn,round(v,step));
+    const a=d(lo), b=d(w), one=/^db_(goblet|one_arm)/.test(ex.id);
+    return {kind:"db",value:b,text:`${span(a,b,fmtW)} ${one?"(one dumbbell)":"per dumbbell"}`};
+  }
+  if(t==="ez"){
+    const bar=MACHINE.ezBar;
+    const tot=v=>Math.max(bar,bar+floorTo((v-bar)/2,MACHINE.plateStep)*2);
+    const a=tot(lo), b=tot(w), side=x=>(x-bar)/2;
+    const per=x=>side(x)<=0?"empty bar":`${kg?Math.round(toKg(side(x))*4)/4+" kg":side(x)+" lb"}/side`;
+    return {kind:"ez",value:Math.round(b),text:`${span(a,b,fmtW)} total · EZ curl bar ≈${bar} + ${per(a)} → ${per(b)}`};
+  }
   if(t==="lm"){
     const p=v=>Math.max(0,floorTo(v,5));
     return {kind:"lm",value:p(w),text:`${span(p(lo),p(w),x=>x)} lb of plates on the landmine sleeve (start with 0–10 if new)`};
@@ -516,16 +604,34 @@ function estimateDay(day,plan,w,profile){
     items.forEach(i=>{
       const reps=(i.lo+i.hi)/2||0, tps=i.tempo?String(i.tempo).split("-").reduce((s,x)=>s+(+x||1),0):3;
       const work=i.work||reps*Math.min(5,Math.max(2.5,tps));
-      const rest=i.fmt==="superset"?i.rest/2:i.rest;
+      const rest=i.fmt==="superset"?(i.grp&&i.grp[1]==="1"?20:i.rest):i.rest;   // superset: go straight to the partner, rest after the pair
       sec+=i.sets*(work+rest)+50+(i.drop?40:0);   // 50 s setup/transition per exercise
     });
   }
   const warm=day.warmup?Math.min(8,4+day.warmup.length*0.6):6, cool=day.cooldown?day.cooldown.length*0.8:3;
   return Math.round(sec/60+warm+cool+coreMin+(day.finisher?day.finisher.min:0));
 }
-/** Trim or extend a day so its estimate fits the profile's time budget. */
+/** Superset neighbouring straight-set accessories (or secondaries) that train different muscles. */
+function pairForTime(day,roles){
+  let g=day.items.filter(x=>x.grp).length?3:0, made=0;
+  const body=day.items.filter(x=>!x.core);
+  for(let j=0;j+1<body.length;j++){
+    const a=body[j], b=body[j+1];
+    if(!roles.includes(a.role)||!roles.includes(b.role)||a.fmt!=="straight"||b.fmt!=="straight") continue;
+    if(EX[a.exId].m[0]===EX[b.exId].m[0]) continue;
+    const L=String.fromCharCode(65+(g++));
+    a.fmt="superset"; a.grp=L+"1"; b.fmt="superset"; b.grp=L+"2"; made++; j++;
+  }
+  return made;
+}
+/** Trim or extend a day so its estimate fits the profile's time budget.
+    Hypertrophy styles protect muscle-building volume: they superset more, shorten rests a little and
+    trim the core finisher before they cut working sets, and they keep at least 3 sets per exercise. */
 function fitToTime(day,profile,plan){
   const budget=+profile.minutes||45;
+  const hyper=plan&&HYPERTROPHY_STYLES.has(plan.style)&&day.type==="strength";
+  if(hyper) return fitHyperToTime(day,profile,plan,budget);
+  if(plan&&plan.style==="strength"&&day.type==="strength") return fitStrengthToTime(day,profile,plan,budget);
   if(day.type==="flex"){ while(estimateDay(day,plan,1,profile)>budget&&day.flex.length>6) day.flex.pop(); return; }
   let guard=0;
   while(estimateDay(day,plan,1,profile)>budget&&guard++<40){
@@ -548,6 +654,70 @@ function fitToTime(day,profile,plan){
     break;
   }
 }
+function fitHyperToTime(day,profile,plan,budget){
+  const over=()=>estimateDay(day,plan,1,profile)>budget;
+  let guard=0;
+  const steps=[
+    ()=>{ if(day.finisher){ day.finisher=null; return true; } return false; },
+    ()=>pairForTime(day,["acc"])>0,
+    ()=>{ const c=day.items.filter(i=>i.core); if(c.length>2){ day.items.splice(day.items.indexOf(c[c.length-1]),1); return true; } return false; },
+    ()=>{ const c=[...day.items].reverse().find(i=>i.core&&i.sets>2); if(c){ c.sets--; return true; } return false; },
+    ()=>{ let ch=false; day.items.forEach(i=>{ if(!i.core&&i.role!=="main"&&i.rest>60){ i.rest-=15; ch=true; } else if(!i.core&&i.role==="main"&&i.rest>90){ i.rest-=15; ch=true; } }); return ch; },
+    ()=>pairForTime(day,["sec"])>0,
+    ()=>{ const a=[...day.items].reverse().find(i=>i.role==="acc"&&!i.core&&i.sets>3); if(a){ a.sets--; return true; } return false; },
+    ()=>{ const a=[...day.items].reverse().find(i=>i.role==="sec"&&!i.core&&i.sets>3); if(a){ a.sets--; return true; } return false; },
+    ()=>{ const a=[...day.items].reverse().find(i=>i.role==="main"&&i.sets>3); if(a){ a.sets--; return true; } return false; },
+    ()=>{ let ch=false; day.items.forEach(i=>{ if(!i.core&&i.rest>45){ i.rest-=15; ch=true; } }); return ch; },
+    // (hypertrophy fitting never drops a planned exercise: every slot covers a muscle)
+    ()=>{ if(plan&&plan.style==="ulf"&&budget>35) return false; const body=day.items.filter(i=>!i.core); if(body.length<=4) return false; const sole=i=>{ const m=EX[i.exId].m[0]; return body.filter(x=>EX[x.exId].m[0]===m).length===1; }; const accs=[...body].reverse().filter(i=>i.role==="acc"), secs=[...body].reverse().filter(i=>i.role==="sec"); const drop=accs.find(i=>!sole(i))||secs.find(i=>!sole(i))||(budget<=35?(accs[0]||secs[0]):null); if(!drop) return false; day.items.splice(day.items.indexOf(drop),1); return true; },
+    ()=>{ const a=[...day.items].reverse().find(i=>!i.core&&i.sets>2); if(a){ a.sets--; return true; } return false; }
+  ];
+  const at=steps.map(()=>0);
+  while(over()&&guard++<80){
+    let did=false;
+    for(let k=0;k<steps.length;k++){ if(steps[k]()){ did=true; break; } }
+    if(!did) break;
+  }
+  guard=0;
+  const slack=plan&&plan.style==="ulf"?2:10;
+  while(estimateDay(day,plan,1,profile)<budget-slack&&guard++<12){
+    const cap=plan&&plan.style==="ulf"?4:5;
+    const m=day.items.find(i=>i.role==="main"&&i.sets<cap&&i.fmt!=="timed"); if(m){ m.sets++; continue; }
+    const a=day.items.find(i=>i.role!=="main"&&!i.core&&i.sets<4&&i.fmt!=="timed"); if(a){ a.sets++; continue; }
+    break;
+  }
+  // a dropped superset partner leaves a lone "A1": make it a straight set again
+  day.items.forEach(i=>{ if(i.fmt==="superset"&&i.grp){ const mates=day.items.filter(x=>x.grp&&x.grp[0]===i.grp[0]); if(mates.length<2){ i.fmt="straight"; delete i.grp; } } });
+}
+
+/** Strength days: keep the heavy main lifts and their long rests, but make room for muscle-building
+    accessories by compacting the core finisher and supersetting accessories before cutting anything. */
+function fitStrengthToTime(day,profile,plan,budget){
+  const over=()=>estimateDay(day,plan,1,profile)>budget;
+  const steps=[
+    ()=>{ if(day.finisher){ day.finisher=null; return true; } return false; },
+    ()=>{ const c=day.items.filter(i=>i.core); if(c.length>2){ day.items.splice(day.items.indexOf(c[c.length-1]),1); return true; } return false; },
+    ()=>{ const c=[...day.items].reverse().find(i=>i.core&&i.sets>2); if(c){ c.sets--; return true; } return false; },
+    ()=>pairForTime(day,["acc"])>0,
+    ()=>pairForTime(day,["sec","acc"])>0,
+    ()=>{ let ch=false; day.items.forEach(i=>{ if(!i.core&&i.role!=="main"&&i.rest>60){ i.rest-=15; ch=true; } }); return ch; },
+    ()=>{ let ch=false; day.items.forEach(i=>{ if(!i.core&&i.role==="main"&&i.rest>120){ i.rest-=30; ch=true; } }); return ch; },
+    ()=>{ const a=[...day.items].reverse().find(i=>i.role!=="main"&&!i.core&&i.sets>2); if(a){ a.sets--; return true; } return false; },
+    ()=>{ const a=[...day.items].reverse().find(i=>i.role==="main"&&i.sets>3); if(a){ a.sets--; return true; } return false; },
+    // very short sessions only: drop the last accessory, then allow 2-set work
+    ()=>{ const body=day.items.filter(i=>!i.core); if(body.length<=3) return false; const drop=[...body].reverse().find(i=>i.role==="acc")||[...body].reverse().find(i=>i.role==="sec"); if(!drop) return false; day.items.splice(day.items.indexOf(drop),1); return true; },
+    ()=>{ const a=[...day.items].reverse().find(i=>!i.core&&i.sets>2); if(a){ a.sets--; return true; } return false; }
+  ];
+  let guard=0;
+  while(over()&&guard++<60){ let did=false; for(const st of steps){ if(st()){ did=true; break; } } if(!did) break; }
+  guard=0;
+  while(estimateDay(day,plan,1,profile)<budget-12&&guard++<6){
+    const a=day.items.find(i=>i.role!=="main"&&!i.core&&i.sets<3&&i.fmt!=="timed"); if(a){ a.sets++; continue; }
+    const m=day.items.find(i=>i.role==="main"&&i.sets<5&&i.fmt!=="timed"); if(m){ m.sets++; continue; }
+    break;
+  }
+  day.items.forEach(i=>{ if(i.fmt==="superset"&&i.grp){ const mates=day.items.filter(x=>x.grp&&x.grp[0]===i.grp[0]); if(mates.length<2){ i.fmt="straight"; delete i.grp; } } });
+}
 
 /* ---------- progressive overload ---------- */
 function lastPerformance(exId,pid,beforeId){
@@ -567,6 +737,8 @@ function overloadTip(item,profile){
   if(ex.ld.t==="smith"||ex.ld.t==="bar"){ inc=5; how="+5 lb total (a 2.5 lb plate each side)"; }
   else if(ex.ld.t==="cable"||ex.ld.t==="cable2"){ inc=10; how="next pin (+10 lb on the stack ≈ +5 lb at the handle)"; }
   else if(ex.ld.t==="lm"){ inc=5; how="+5 lb on the landmine sleeve"; }
+  else if(ex.ld.t==="db"){ inc=5; how="the next dumbbell size up (+5 lb per dumbbell)"; }
+  else if(ex.ld.t==="ez"){ inc=5; how="+5 lb total (a 2.5 lb plate each side)"; }
   let text, next=topW;
   if(ex.ld.t==="bw") text=hitTop?"You hit the top of the range. Add 1–2 reps, slow the lowering to 3–4 s, or move to the harder variation.":"Keep going: add a rep per set when you can.";
   else if(hitTop){ text=`Every set hit ${item.hi} reps at or under RPE ${item.rpe}. Add weight: ${how}.`; next=topW+inc; }
@@ -644,8 +816,12 @@ function howTo(ex){
   else if(t==="cable"||t==="cable2") steps.push("Set the pin"+(t==="cable2"?" in both stacks":"")+" fully home. 2:1 ratio: pin 40 ≈ 20 lb at the handle. Check the cable sits in every pulley groove.");
   else if(t==="lm") steps.push("Seat your bar in the 360° landmine sleeve, slide plates onto the free end and add a collar.");
   else if(t==="bar") steps.push("Load your Olympic bar evenly on the J-hooks, clips on both ends.");
+  else if(t==="db") steps.push("Pick dumbbells you can control for every rep, and check adjustable dumbbells are locked before lifting.");
+  else if(t==="ez") steps.push("Load the EZ curl bar evenly on both sides and fit the spring clips.");
   ex.how.forEach(h=>steps.push(h));
-  const fin={smith:"Finish: at the top, rotate your wrists to re-hook the bar on the nearest hook and check it has caught before you let go.",
+  const fin={dumbbell:"Finish: lower the dumbbells to your thighs (or the floor) under control before standing up or sitting up.",
+    "ez-bar":ex.fig.p==="bench"?"Finish: bring the bar down to your chest or thighs under control before sitting up.":"Finish: lower the bar to your thighs, then set it down under control.",
+    smith:"Finish: at the top, rotate your wrists to re-hook the bar on the nearest hook and check it has caught before you let go.",
     rack:ex.id==="rack_dip"?"Finish: step down under control. Don't drop from the bars.":"Finish: walk the bar back into both J-hooks, then check both sides are seated before you let go.",
     pullup:"Finish: step down onto the box or floor. Don't drop from a height.",
     landmine:"Finish: lower the bar end to the floor under control.",
@@ -655,11 +831,13 @@ function howTo(ex){
     rack:ex.id==="rack_dip"?"Check the dip-bar pins are fully engaged (rated 1,100 lb). Stop short of shoulder pain. No spotter needed.":"Safety arms 1–2 in below your bottom position, J-hooks seated. Without a spotter, never lift outside the safety arms. Unload alternating sides so the bar can't tip.",
     pullup:"The bar is rated 600 lb (manufacturer). Use a box to get on and off, and don't kip or swing on the machine. No spotter needed.",
     landmine:"Keep the landmine pin seated, clear the arc around you and collar the plates. Lower the bar to the floor; never drop it.",
-    bodyweight:"Clear the floor space and wear stable shoes. Land softly on jumps."}[ex.st]||"The 2:1 cable moves twice as far as the stack, so keep tension and return slowly. Letting it snap back can yank your shoulder or slam the plates. No spotter needed.";
+    bodyweight:"Clear the floor space and wear stable shoes. Land softly on jumps.",
+    dumbbell:"Keep dumbbells close when picking them up and setting them down, and lower them to your thighs or the floor at the end of a set instead of dropping them. On a bench, bring them up with your knees. No spotter needed.",
+    "ez-bar":"Clip the plates on both ends. When lying down, lift the bar off your thighs to start and bring it back to your thighs before sitting up. Keep wrists neutral on the angled grips."}[ex.st]||"The 2:1 cable moves twice as far as the stack, so keep tension and return slowly. Letting it snap back can yank your shoulder or slam the plates. No spotter needed.";
   return {steps,safety:safe+" Stop if you feel sharp pain."+(ex.safety?" "+ex.safety:"")};
 }
 function demoUrl(ex){
-  const kw=ex.st==="smith"&&!/smith/i.test(ex.n)?" Smith machine":/cable|flex/.test(ex.st)&&!/cable/i.test(ex.n)?" cable":"";
+  const kw=ex.st==="smith"&&!/smith/i.test(ex.n)?" Smith machine":/cable|flex/.test(ex.st)&&!/cable/i.test(ex.n)?" cable":ex.st==="ez-bar"?" EZ bar":"";
   return "https://www.youtube.com/results?search_query="+encodeURIComponent(ex.n.replace(/\(.*?\)/g,"").trim()+kw+" form tutorial");
 }
 

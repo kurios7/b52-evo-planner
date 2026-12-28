@@ -71,7 +71,7 @@ function wizStep(step){
     <label>Days per week</label><div class="daybtns">${[2,3,4,5,6].map(n=>`<button type="button" class="daybtn ${d.days===n?"on":""}" data-act="wiz-set" data-k="days" data-v="${n}" aria-pressed="${d.days===n}">${n}</button>`).join("")}</div>
     <label>Minutes per session</label><div class="chips">${[30,45,60,75,90].map(m=>`<button type="button" class="chip big ${d.minutes===m?"on":""}" data-act="wiz-set" data-k="minutes" data-v="${m}" aria-pressed="${d.minutes===m}">${m}</button>`).join("")}</div>
     <div class="row" style="margin-top:10px"><span class="muted small">or exactly</span><input id="w-min" class="wsmall" type="number" min="20" max="120" step="5" inputmode="numeric" value="${d.minutes}" aria-label="Minutes per session"></div>
-    <p class="small muted">Each day is trimmed or extended to fit your time.</p>`;
+    <p class="small muted">Each day is trimmed or extended to fit your time.</p>${d.style==="ulf"?`<p class="small muted">Upper / Lower / Full is always 3 days a week (Upper, Lower, Full Body), built for about 45 minutes.</p>`:""}`;
   case "style": return `<div class="kicker">Style</div><h1 class="wq">Pick a training style.</h1><p class="muted">You can switch any time from the Plan or Today screen.</p>
     <div class="opts">${STYLE_ORDER.map(k=>optBtn("wiz-set",`data-k="style" data-v="${k}"`,d.style===k,STYLES[k].name+' <span class="opt-i">'+STYLES[k].inspired+'</span>',STYLES[k].line)).join("")}</div>`;
   case "prefs": return `<div class="kicker">Preferences · optional</div><h1 class="wq">Make it yours.</h1>

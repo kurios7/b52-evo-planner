@@ -116,7 +116,13 @@ const CAM_MAP={
   cable_chop_high:["chopdown","count"],cable_chop_low:["chopup","count"],cable_crunch:["crunch","count"],
   glute_bridge:["hipopen","count"],lm_rollout:["hipopen","count"],
   squat_jump:["kneebend","count"],lm_thruster:["kneebend","count"],cable_squat_row:["kneebend","count"],
-  burpee:["burpee","count"],jumping_jack:["jack","count"]
+  burpee:["burpee","count"],jumping_jack:["jack","count"],
+  // dumbbells + EZ curl bar
+  db_goblet_squat:["squat","full"],db_bulgarian:["lunge","full"],db_reverse_lunge:["lunge","full"],db_rdl:["hinge","full"],
+  db_shoulder_press:["press","full"],db_arnold_press:["press","full"],
+  db_one_arm_row:["row","full"],db_hammer_curl:["curl","full"],db_curl:["curl","full"],db_incline_curl:["curl","full"],ez_curl:["curl","full"],ez_preacher_curl:["curl","full"],
+  db_flat_press:["elbowext","count"],db_incline_press:["elbowext","count"],db_chest_supported_row:["elbowflex","count"],ez_skullcrusher:["elbowext","count"],
+  ez_oh_extension:["ext","full"],db_lateral_raise:["raise","full"],db_rear_delt_fly:["spread","count"],ez_reverse_curl:["elbowflex","count"]
 };
 function camProfile(exId){ const m=CAM_MAP[exId]; if(!m||!CAM_PATTERNS[m[0]]) return null; return {exId:exId,pattern:m[0],mode:m[1],p:CAM_PATTERNS[m[0]]}; }
 

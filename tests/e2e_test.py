@@ -150,10 +150,10 @@ def suite_full(p,eng,url,label):
     d0=pg.evaluate("planOf(active().id).days[0].name"); pg.locator('#tab-plan article.day >> nth=0').locator('[data-act=mvday][data-dir="1"]').click(); pg.wait_for_timeout(150)
     ok(S,'reorder days',pg.evaluate("planOf(active().id).days[1].name")==d0)
     pg.click('[data-act=week][data-w="1"]'); pg.wait_for_timeout(100)
-    pg.click('[data-act=gallery]'); pg.wait_for_timeout(300); ok(S,'default plans gallery lists 6 styles',pg.evaluate("document.querySelectorAll('#modalHost .card').length")==6); pg.click('#modalHost [data-act=close]')
+    pg.click('[data-act=gallery]'); pg.wait_for_timeout(300); ok(S,'default plans gallery lists 7 styles (incl. Upper / Lower / Full)',pg.evaluate("document.querySelectorAll('#modalHost .card').length")==7); pg.click('#modalHost [data-act=close]')
     # ---- style switcher
     lg=pg.evaluate("state.logs.length"); strengthPlanId=pg.evaluate("planOf(active().id).id")
-    ok(S,'style bar: 6 chips, current highlighted',pg.evaluate("document.querySelectorAll('#styleBar .chip').length")==6 and pg.evaluate("document.querySelector('#styleBar .chip.on').textContent")==pg.evaluate("STYLES.strength.name"))
+    ok(S,'style bar: 7 chips, current highlighted',pg.evaluate("document.querySelectorAll('#styleBar .chip').length")==7 and pg.evaluate("document.querySelector('#styleBar .chip.on').textContent")==pg.evaluate("STYLES.strength.name"))
     if SHOTS and eng=='chromium' and url.startswith('file'): shot(pg,SS+'style-switcher-plan-dark.png')
     pg.click('#styleBar [data-s=hiit]'); pg.wait_for_timeout(200)
     ok(S,'style switch asks for confirmation and warns edits are replaced',pg.is_visible('#modalHost >> text=will not carry over') and pg.is_checked('#keepcopy'))

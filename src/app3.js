@@ -17,7 +17,7 @@ async function handleAct(a,t,e,p){
     case "wiz-goto": wizRead(); W.i=+t.dataset.s; wizRender(); return;
     case "wiz-set": { wizRead(); const k=t.dataset.k, v=t.dataset.v, d=W.d;
       if(k==="days"||k==="minutes") d[k]=+v; else if(k==="intensity") d.custom.intensity=+v; else if(k==="split") d.custom.split=v; else d[k]=v;
-      if(k==="style") d.custom.split=d.custom.split||"auto"; wizRender(); return; }
+      if(k==="style"){ d.custom.split=d.custom.split||"auto"; if(v==="ulf") d.days=3; } wizRender(); return; }
     case "wiz-goal": { wizRead(); const g=t.dataset.g, i=W.d.goals.indexOf(g); if(i>=0) W.d.goals.splice(i,1); else W.d.goals.push(g); wizRender(); return; }
     case "add-core": { const p=active(), plan=p&&planOf(p.id); if(!plan) return; applyCoreFinisher(plan,p); { syncCoreSession(p.id); } save(); render(); toast("Core finisher added to every workout"); return; }
     case "wiz-flag": { wizRead(); const f=t.dataset.f; W.d.custom[f]=!(W.d.custom[f]!==false); wizRender(); return; }
@@ -51,7 +51,8 @@ async function handleAct(a,t,e,p){
     case "tab": closeModal(); if(t.dataset.tab===TAB) window.scrollTo({top:0}); setTab(t.dataset.tab); return;
     // ----- profile -----
     case "draft": readDraftInputs(); { const k=t.dataset.k, v=t.dataset.v;
-      if(k==="unit") draft.unit=v; else if(k==="days") draft.days=+v; else if(k==="intensity") draft.custom.intensity=+v; else if(k==="split") draft.custom.split=v; else draft[k]=v; }
+      if(k==="unit") draft.unit=v; else if(k==="days") draft.days=+v; else if(k==="intensity") draft.custom.intensity=+v; else if(k==="split") draft.custom.split=v; else draft[k]=v;
+      if(k==="style"&&v==="ulf") draft.days=3; }
       renderProfile(); return;
     case "goal": readDraftInputs(); { const g=t.dataset.g, i=draft.goals.indexOf(g); if(i>=0) draft.goals.splice(i,1); else draft.goals.push(g); } renderProfile(); return;
     case "new-profile": startWizard({cancelable:true}); return;

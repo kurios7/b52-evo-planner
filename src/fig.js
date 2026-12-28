@@ -199,6 +199,20 @@ const FIG = (()=>{
       const vx=h[0]-pv[0], vy=h[1]-pv[1], d=Math.hypot(vx,vy)||1, end=[h[0]+vx/d*14,h[1]+vy/d*14];
       Ls.push([pv[0],pv[1],end[0],end[1],"bar"]); Cs.push([pv[0],pv[1],4,"pulley"],[h[0]+vx/d*7,h[1]+vy/d*7,9,"plate"]);
     }
+    // free weights: a dumbbell in each hand (vertical handle with a plate each end), or an EZ curl bar
+    if(el==="db"){
+      const one=ex.fig.grip==="one";
+      [k.hand,k.hand2].forEach((h,j)=>{
+        if(one&&j===1){ Ls.push([h[0],h[1],h[0],h[1],"bar"]); Cs.push([h[0],h[1],0.01,"plate"],[h[0],h[1],0.01,"plate"]); return; }   // one dumbbell held in both hands
+        Ls.push([h[0],h[1]-5,h[0],h[1]+5,"bar"]); Cs.push([h[0],h[1]-5,3.6,"plate"],[h[0],h[1]+5,3.6,"plate"]);
+      });
+    }
+    if(el==="ez"){
+      const a=k.hand, b=k.hand2, vx=b[0]-a[0], vy=b[1]-a[1], d=Math.hypot(vx,vy);
+      if(p.v==="front"&&d>6){ const ux=vx/d, uy=vy/d, e1=[a[0]-ux*9,a[1]-uy*9], e2=[b[0]+ux*9,b[1]+uy*9];
+        Ls.push([e1[0],e1[1],e2[0],e2[1],"bar"]); Cs.push([e1[0],e1[1],5,"plate"],[e2[0],e2[1],5,"plate"]); }
+      else { const h=a; Ls.push([h[0]-11,h[1],h[0]+11,h[1],"bar"]); Cs.push([h[0]-9,h[1],6,"plate"],[h[0]+9,h[1],6,"plate"]); }
+    }
     // props (benches etc.)
     if(arch.prop==="bench-flat") Ls.push([k.hip[0]+18,152,k.neck[0]-14,152,"benchl"],[k.hip[0]+8,152,k.hip[0]+8,G,"m"],[k.neck[0],152,k.neck[0],G,"m"]);
     if(arch.prop==="bench-incline"){ const a=k.hip, b=k.neck; Ls.push([a[0]+4,a[1]+6,b[0]+4,b[1]+8,"benchl"],[a[0]+4,a[1]+6,a[0]+4,G,"m"]); }
