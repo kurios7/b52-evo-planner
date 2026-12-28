@@ -2077,7 +2077,94 @@ function generatePlan(profile,seed){
   const weeks={beginner:4,intermediate:5,advanced:6}[profile.level]||5;
   const plan={id:uid(),profileId:profile.id,style,seed,created:today(),weeks,currentWeek:1,days,name:STYLES[style].inspired+" · "+days.length+" days"};
   days.forEach(d=>fitToTime(d,profile,plan));
+  days.forEach(d=>fitToTime(d,profile,plan));
+  boostChestAndRearDelts(plan,profile);
   return plan;
+}
+/** 45-min hypertrophy weeks of 2-4 days: bring direct chest work up to about 9-10 sets,
+    and give Bodybuilding Upper/Lower a direct rear-delt set or two, without passing the time budget.
+    Room is made by trimming spare back sets (never below 2) before anything else. */
+function boostChestAndRearDelts(plan,profile){
+  const budget=+profile.minutes||45;
+  if(!HYPERTROPHY_STYLES.has(plan.style)||budget<45||budget>50||plan.days.length>4) return;
+  const direct=(m)=>plan.days.reduce((s,d)=>s+d.items.filter(i=>!i.core&&EX[i.exId].m[0]===m).reduce((a,i)=>a+i.sets,0),0);
+  const est=(d)=>estimateDay(d,plan,1,profile);
+  const chestItems=()=>plan.days.flatMap(d=>d.items.filter(i=>!i.core&&EX[i.exId].m[0]==="chest"&&i.fmt!=="timed").map(i=>({d,i})));
+  const freeRoom=(d,need)=>{
+    let guard=0;
+    while(est(d)>need&&guard++<6){
+      const back=d.items.filter(i=>!i.core&&["lats","back"].includes(EX[i.exId].m[0])&&i.sets>2).sort((a,b)=>b.sets-a.sets)[0];
+      if(back){ back.sets--; continue; }
+      const dropSet=d.items.find(i=>i.drop);
+      if(dropSet){ dropSet.drop=false; continue; }
+      let cut=false;
+      d.items.forEach(i=>{ if(!i.core&&i.role!=="main"&&i.rest>30){ i.rest-=15; cut=true; } });
+      if(cut) continue;
+      break;
+    }
+  };
+  let guard=0;
+  while(direct("chest")<10&&guard++<12){
+    const cands=chestItems().filter(x=>x.i.sets<5).sort((a,b)=>a.i.sets-b.i.sets||est(a.d)-est(b.d));
+    if(!cands.length) break;
+    let placed=false;
+    for(const {d,i} of cands){
+      const before=i.sets; i.sets++;
+      if(est(d)>budget+1) freeRoom(d,budget+1);
+      if(est(d)<=budget+1){ placed=true; break; }
+      i.sets=before;
+    }
+    if(!placed) break;
+  }
+  // still short (e.g. a 2-day Upper/Lower week with one chest exercise): add a cable fly after the chest press
+  guard=0;
+  while(direct("chest")<9&&guard++<3){
+    const days=plan.days.filter(d=>d.type==="strength"&&d.items.some(i=>!i.core&&EX[i.exId].m[0]==="chest")&&!d.items.some(i=>i.exId==="fly_mid"));
+    if(!days.length) break;
+    days.sort((a,b)=>est(a)-est(b));
+    const d=days[0];
+    const press=d.items.filter(i=>!i.core&&EX[i.exId].m[0]==="chest").pop();
+    const rx=prescribe(plan.style,d,"acc",EX.fly_mid,profile);
+    const fly=Object.assign({uid:uid(),exId:"fly_mid",role:"acc"},rx,{sets:3,rest:Math.min(rx.rest||45,45)});
+    d.items.splice(d.items.indexOf(press)+1,0,fly);
+    if(press.fmt==="straight"){ press.fmt="superset"; press.grp="F1"; fly.fmt="superset"; fly.grp="F2"; }
+    freeRoom(d,budget+1);
+    let g=0;
+    while(est(d)>budget+1&&fly.sets>2&&g++<2) fly.sets--;
+    if(est(d)>budget+1){ d.items.splice(d.items.indexOf(fly),1); break; }
+  }
+  // one more chest set on an added fly when the week is still under 9 and the day has room
+  guard=0;
+  while(direct("chest")<9&&guard++<3){
+    const fly=plan.days.flatMap(d=>d.items.filter(i=>i.exId==="fly_mid"&&i.sets<4).map(i=>({d,i})))[0];
+    if(!fly) break;
+    fly.i.sets++;
+    if(est(fly.d)>budget+1) freeRoom(fly.d,budget+1);
+    if(est(fly.d)>budget+1){
+      const arm=fly.d.items.filter(i=>!i.core&&["biceps","triceps"].includes(EX[i.exId].m[0])&&i.sets>2).sort((a,b)=>b.sets-a.sets)[0];
+      if(arm) arm.sets--;
+    }
+    if(est(fly.d)>budget+1){ fly.i.sets--; break; }
+  }
+  // Bodybuilding Upper/Lower: add a direct rear-delt fly on an Upper day when it fits
+  if(plan.style==="bodybuilding"&&(profile.custom||{}).split==="ul"){
+    const ups=plan.days.filter(d=>d.type==="strength"&&/upper/i.test(d.name)&&!d.items.some(i=>EX[i.exId].m[0]==="rear delts"));
+    for(const d of ups){
+      const lat=d.items.find(i=>i.exId==="db_lateral_raise")||d.items.filter(i=>!i.core).pop();
+      const rx=prescribe(plan.style,d,"acc",EX.db_rear_delt_fly,profile);
+      const fly=Object.assign({uid:uid(),exId:"db_rear_delt_fly",role:"acc"},rx,{sets:2,rest:Math.min(rx.rest||45,45)});
+      d.items.splice(d.items.indexOf(lat)+1,0,fly);
+      freeRoom(d,budget+1);
+      if(est(d)>budget+1&&lat.fmt==="superset"&&lat.grp){
+        // superset the rear-delt fly with the lateral raise: the pair shares one rest
+        const mate=d.items.find(x=>x!==lat&&x.grp&&x.grp[0]===lat.grp[0]);
+        fly.fmt="superset"; fly.grp=lat.grp;
+        if(lat.grp[1]==="2"){ fly.grp=lat.grp[0]+"2"; }
+        freeRoom(d,budget+1);
+      }
+      if(est(d)>budget+1){ d.items.splice(d.items.indexOf(fly),1); if(fly.grp){ const mates=d.items.filter(x=>x.grp&&x.grp[0]===fly.grp[0]); if(mates.length<2) mates.forEach(x=>{ x.fmt="straight"; delete x.grp; }); } }
+    }
+  }
 }
 /* ---------- Core finisher: 2-3 moves, ~5-8 min, at the end of every workout day ----------
    Categories rotate across the week. Heavy squat/deadlift days get a lighter finisher

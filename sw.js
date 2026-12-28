@@ -1,5 +1,5 @@
-/* B52 EVO Workout Planner service worker: caches the app after the first visit so it works offline. Cache 267a591fd9 */
-var CACHE="b52-planner-267a591fd9";
+/* B52 EVO Workout Planner service worker: caches the app after the first visit so it works offline. Cache 030ddf8ac9 */
+var CACHE="b52-planner-030ddf8ac9";
 var CORE=["./","index.html","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 /* camera rep counter files: NOT downloaded at install (they're ~21 MB). They are cached the first time the camera is used,
    in their own cache that survives app updates (it only changes when these files change). */
